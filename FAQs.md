@@ -1,3 +1,4 @@
 Frequently asked questions pertaining to Fluidity
 
 * [[ Commit policy for lp:fluidity | FAQ:-Commit-policy-for-lp:fluidity ]]
+* [[ How do I compile Fluidity? | FAQ:-How-do-I-compile-Fluidity%3F ]]
