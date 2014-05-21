@@ -6,7 +6,7 @@ Testing is carried out using the latest version of CentOS (6.5 as of the last re
 
 To install Fluidity as a binary package, or set up a development environment for Fluidity, follow the methods described below.
 
-** EPEL
+* EPEL
 
 The Fluidity build makes extensive use of Fedora's Extra Packages for Enterprise Linux (EPEL) repository. If you do not already have this added to your system, a package is available from the following page:
 
@@ -19,7 +19,7 @@ On most systems, clicking on the package link on the relevant page for your syst
 
 This assumes your local user account has sudo privileges.
 
-** Fluidity repository
+* Fluidity repository
 
 Once you have enabled EPEL, the Fluidity repository is enabled with the following commands:
 
@@ -29,7 +29,7 @@ Once you have enabled EPEL, the Fluidity repository is enabled with the followin
 
 This again assumes your local user account has sudo privileges.
 
-** Installing Fluidity packages
+* Installing Fluidity packages
 
 To install a binary package of Fluidity which can be run from the command line, including the relevant supporting software, run:
 
