@@ -6,7 +6,7 @@ The first step is to check out fluidity from Launchpad, and as a beginning user 
 
 This will checkout the most recent stable version of the trunk into a directory called fluidity. Note that the fluidity manual is available in the manual directory.
 
- <<fluidity_source_path>>/manual
+ [fluidity_source_path]/manual
 
 To read the manual, you need to type
 
@@ -41,9 +41,3 @@ If this doesn't work for some reason, type
  ./configure --help
 
 to list the options that are available. Also see the manual for more information.
-
-Edit FAQ
-List all FAQs
-Related questions
-
-#155486 How do I build Fluidity?
