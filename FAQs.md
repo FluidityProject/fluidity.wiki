@@ -1,5 +1,5 @@
 Frequently asked questions pertaining to Fluidity
 
 * [[ Commit policy for lp:fluidity | FAQ:-Commit-policy-for-lp:fluidity ]]
-* [[ How do I compile Fluidity? | FAQ:-How-do-I-compile-Fluidity%3F ]]
-* [[ FAQ:-How-do-I-update-Fortran-module-dependencies-in-the-Fluidity-build-system%3F ]]
+* [[ How do I compile Fluidity? | FAQ:-How-do-I-compile-Fluidity? ]]
+* [[ How do I update Fortran module dependencies in the Fluidity build system? | FAQ:-How-do-I-update-Fortran-module-dependencies-in-the-Fluidity-build-system? ]]
