@@ -14,7 +14,7 @@ To read the manual, you need to type
 
 from the manual directory and a pdf will be generated.
 
-You can also download the release version from http://amcg.ese.ic.ac.uk/index.php?title=Obtaining_Fluidity, rather than using bzr.
+You can also download the release version from http://launchpad.net/fluidity , rather than using bzr.
 
 If you're using a Ubuntu system with the 'fluidity-dev' package installed from ppa:fluidity-core/ppa , change into the 'fluidity' directory:
 
