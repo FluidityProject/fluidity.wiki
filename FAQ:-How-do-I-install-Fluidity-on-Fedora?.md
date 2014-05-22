@@ -4,14 +4,14 @@ At present, only Fedora 19 is supported; Fedora 20 provides only VTK6 which is n
 
 The Fluidity repository containing packages for installing Fluidity and its development environment can be enabled as follows, assuming your account has sudo privileges:
 
-``` cd /tmp
- wget http://amcg.ese.ic.ac.uk/yum/fedora/19/fluidity.repo
- sudo mv /tmp/fluidity.repo /etc/yum.repos.d/```
+    cd /tmp
+    wget http://amcg.ese.ic.ac.uk/yum/fedora/19/fluidity.repo
+    sudo mv /tmp/fluidity.repo /etc/yum.repos.d/
 
 To install a binary package of Fluidity which can be run from the command line, including the relevant supporting software, run:
 
- sudo yum install fluidity
+    sudo yum install fluidity
 
 To install the necessary package set for building Fluidity, run:
 
- sudo yum install fluidity-dev
+    sudo yum install fluidity-dev
