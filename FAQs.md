@@ -4,4 +4,5 @@ Frequently asked questions pertaining to Fluidity
 * [[ How do I compile Fluidity? | FAQ:-How-do-I-compile-Fluidity? ]]
 * [[ How do I update Fortran module dependencies in the Fluidity build system? | FAQ:-How-do-I-update-Fortran-module-dependencies-in-the-Fluidity-build-system? ]]
 * [[ How do I install Fluidity on Enterprise Linux (Red Hat based) ? | FAQ:-How-do-I-install-Fluidity-on-Enterprise-Linux-(Red-Hat-based)-? ]]
-* [[ FAQ: How do I install Fluidity on OpenSuSE? | FAQ:-How-do-I-install-Fluidity-on-OpenSuSE? ]]
+* [[ How do I install Fluidity on OpenSuSE? | FAQ:-How-do-I-install-Fluidity-on-OpenSuSE? ]]
+* [[ How do I install Fluidity on Fedora? | FAQ:-How-do-I-install-Fluidity-on-Fedora? ]]
