@@ -4,7 +4,7 @@ Here is a very quick tutorial to get you started using gprof to profile fluidity
 
 Compile a profile-enabled version of fluidity:
 
-     ./configure --enable-profiling
+    ./configure --enable-profiling
     make clean
     make
 
