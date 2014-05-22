@@ -18,8 +18,7 @@ You should make sure that the run finishes normally (i.e. it doesn't crash, nor 
 
 Use gprof with the special debug symbols file from fluidity to examine the resulting gmon.out:
 
-```     gprof /usr/lib/debug/usr/bin/fluidity gmon.out &gt; gprof.info
-```
+     gprof /usr/lib/debug/usr/bin/fluidity gmon.out &gt; gprof.info
 
 ### Step 3:
 
