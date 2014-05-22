@@ -1,2 +1,2 @@
-* [Home | https://github.com/FluidityProject/fluidity/wiki ]
+* [Home](https://github.com/FluidityProject/fluidity/wiki)
 * [[FAQs]]
