@@ -60,11 +60,3 @@ Print name:
 
 Position:
 ````
-
-## Institutional copyright authorities
-
-The following is an (incomplete) list of the copyright authorities at Fluidity/ICOM institutions:
-
-Imperial College London	Imperial Innovations
-University of Oxford	IP Rights Management Team within research services.
-National Oceanography Centre	Centre for Enterprise and Innovation It may also be necessary to deal with NERC.
