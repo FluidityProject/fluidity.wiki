@@ -18,6 +18,8 @@ Under this model, it is necessary to obtain a letter consenting to the licensing
 
 ## Consent letters
 
+A page with a full list of received consent letters [[may be found here|Copyright-holders]].
+
 Consent letters should contain the standard form of words specified below. They should be forwarded to David Ham who will record them on the relevant wiki page and forward them for permanent filing with Imperial Innovations.
 
 ## 
