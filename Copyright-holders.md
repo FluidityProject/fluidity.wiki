@@ -108,3 +108,58 @@ A list of those at Imperial who have signed individual consent letters follows.
 * Dunhui Xiao (2011-04-15)
 * Ting Zhang (2012-12-13)
 * Jie Zheng (2013-08-22)
+
+## University of Oxford
+
+* [University of Oxford Institutional Consent](https://github.com/FluidityProject/copyright/raw/master/Oxford_Consent.pdf)
+
+### Staff
+
+* Dr Lucy Bricheno (2009-07-28)
+* Prof. David Marshall (2009-07-18)
+* Dr David Munday (2009-07-28)
+
+### Students
+
+* James Maddison (2009-07-28)
+* Amrita Shravat (2009-07-28)
+* Šárka Tuková (2009-07-28)
+
+## University of Reading
+
+* [University of Reading Institutional Consent])(https://github.com/FluidityProject/copyright/raw/master/Reading_Consent.pdf)
+
+## National Oceanography Centre, Southampton
+
+* [NOC Institutional Consent](https://github.com/FluidityProject/copyright/raw/master/NOC_Consent.pdf)
+
+* Dr Ekaterina Popova (2008-11-04)
+* Dr Yves Soufflet (2008-11-04)
+
+## Herriot Watt University
+
+* [Herrit-Watt Institutional Consent](https://github.com/FluidityProject/copyright/raw/master/Herriot_Watt_Consent.pdf)
+
+## The Numerical Algorithms Group
+
+* [NAG Institutional Consent](https://github.com/FluidityProject/copyright/raw/master/NAG_copyright.pdf)
+
+## Museum für Naturkunde, Berlin
+
+* [MFN Institutional Consent](https://github.com/FluidityProject/copyright/raw/master/MFN_Berlin_Consent.pdf)
+
+## Florida state University
+
+* Juan Du (2010-03-15)
+
+## Columbia University
+
+* [Columbia Institutional Consent](https://github.com/FluidityProject/copyright/raw/master/Columbia_Consent.pdf)
+
+# Institute of Atmospheric Physics, Chinese Academy of Sciences
+
+* [CAS Institutional Consent](https://github.com/FluidityProject/copyright/raw/master/Consent_CAS.pdf)
+
+## University of Edinburgh
+
+* [University of Edinburgh Institutional Consent](https://github.com/FluidityProject/copyright/raw/master/Consent_Edinburgh.pdf)
