@@ -13,6 +13,8 @@ Consent letter blanks can be obtained from David Ham or downloaded from:
 * [Letter for plain paper](https://raw.githubusercontent.com/FluidityProject/copyright/master/Copyrightletter_plain_paper.ps)
 * [LaTeX source for the copyright letter](https://raw.githubusercontent.com/FluidityProject/copyright/master/Copyrightletter.tex)
 
+A list of those at Imperial who have signed individual consent letters follows.
+
 ### Staff
 
 * Prof Christopher Pain (2006-05-22)
