@@ -25,17 +25,18 @@ Consent letters should contain the standard form of words specified below. They 
 Individual copyright consent letters
 Individual contributors should provide a signed letter on the letter head of their institution with the following wording:
 
-_CONSENT TO COPYRIGHT LICENSING UNDER THE LGPL_
+````
+CONSENT TO COPYRIGHT LICENSING UNDER THE LGPL
 
-_I give my consent to the redistribution and/or modification of my _
-_contributions to the Fluidity/Imperial College Ocean Model project _
-_under the terms of the GNU Lesser General Public License as published _
-_by the Free Software Foundation; either version 2.1 of the License, or_
-_(at each distributor's option) any later version._
+I give my consent to the redistribution and/or modification of my
+contributions to the Fluidity/Imperial College Ocean Model project
+under the terms of the GNU Lesser General Public License as published
+by the Free Software Foundation; either version 2.1 of the License, or
+(at each distributor's option) any later version.
 
-_Signed: _
-
-_Print name:_
+Signed:
+Print name:
+````
 
 Letter blanks for Imperial College members are at Copyright holders. Contributors from other institutions are encouraged to contribute sample letters for their institutions.
 
@@ -43,20 +44,22 @@ Letter blanks for Imperial College members are at Copyright holders. Contributor
 
 Universities and similar institutions generally have a central commercialisation unit which usually has the sole power in the institution to sign copyright licences. PIs and heads of departments/faculties do not usually have the authority to sign copyright licenses. The appropriate authority needs to provide a letter with the following text:
 
-_CONSENT TO COPYRIGHT LICENSING UNDER THE LGPL_
+````
+CONSENT TO COPYRIGHT LICENSING UNDER THE LGPL
 
-_On behalf of name of commercialisation organisation I hereby give my _
-_consent to the redistribution and/or modification of name of university_
-_contributions to the Fluidity/Imperial College Ocean Model project _
-_under the terms of the GNU Lesser General Public License as published _
-_by the Free Software Foundation; either version 2.1 of the License, or_
-_(at each distributor's option) any later version._
+On behalf of name of commercialisation organisation I hereby give my
+consent to the redistribution and/or modification of name of university
+contributions to the Fluidity/Imperial College Ocean Model project
+under the terms of the GNU Lesser General Public License as published
+by the Free Software Foundation; either version 2.1 of the License, or
+(at each distributor's option) any later version.
 
-_Signed: _
+Signed:
 
-_Print name:_
+Print name:
 
-_Position:_
+Position:
+````
 
 ## Institutional copyright authorities
 
