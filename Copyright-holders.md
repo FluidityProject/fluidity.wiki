@@ -156,7 +156,7 @@ A list of those at Imperial who have signed individual consent letters follows.
 
 * [Columbia Institutional Consent](https://github.com/FluidityProject/copyright/raw/master/Columbia_Consent.pdf)
 
-# Institute of Atmospheric Physics, Chinese Academy of Sciences
+## Institute of Atmospheric Physics, Chinese Academy of Sciences
 
 * [CAS Institutional Consent](https://github.com/FluidityProject/copyright/raw/master/Consent_CAS.pdf)
 
