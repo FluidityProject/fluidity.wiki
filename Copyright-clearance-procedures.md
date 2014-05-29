@@ -4,17 +4,17 @@ Under section 11 of the Copyright, Designs and Patents Act 1988, UK copyright be
 
 ## Staff royalty rights
 
-Even though staff do not generally own copyright in their work, staff at many institutions have a right in their employment contracts to a share of the royalties gained by their institution exploiting their work commercially. Since, the licensing terms of Fluidity/ICOM impact on royalties (i.e. there aren't any) it is prudent to treat contributing staff as having a copyright interest.
+Even though staff do not generally own copyright in their work, staff at many institutions have a right in their employment contracts to a share of the royalties gained by their institution exploiting their work commercially. Since, the licensing terms of Fluidity impact on royalties (i.e. there aren't any) it is prudent to treat contributing staff as having a copyright interest.
 
 ## Institution claims on student copyright
 
 Some institutions claim to own the copyright of the work of their students. It is very unclear on what legal basis this claim is made. All student contributors should therefore be treated as having a copyright interest.
 
-## The Fluidity/ICOM copyright model
+## The Fluidity copyright model
 
-Under the model of licensing which we use for Fluidity/ICOM, contributors are not required to transfer or give up their copyright. Instead everyone with a copyright interest in the project grants a licence to everyone else to use, modify and redistribute the software. The particular licence we use is the GNU Lesser General Public License which allows for free modification and redistribution of our code provided that source code is also redistributed. Unlike the full GPL it has few, if any, restrictions on linking with proprietary libraries.
+Under the model of licensing which we use for Fluidity, contributors are not required to transfer or give up their copyright. Instead everyone with a copyright interest in the project grants a licence to everyone else to use, modify and redistribute the software. The particular licence we use is the GNU Lesser General Public License which allows for free modification and redistribution of our code provided that source code is also redistributed. Unlike the full GPL it has few, if any, restrictions on linking with proprietary libraries.
 
-Under this model, it is necessary to obtain a letter consenting to the licensing of contributed code from everyone, individuals and institutions who could hold a copyright interest in Fluidity/ICOM.
+Under this model, it is necessary to obtain a letter consenting to the licensing of contributed code from everyone, individuals and institutions who could hold a copyright interest in Fluidity.
 
 ## Consent letters
 
@@ -29,10 +29,10 @@ Individual contributors should provide a signed letter on the letter head of the
 CONSENT TO COPYRIGHT LICENSING UNDER THE LGPL
 
 I give my consent to the redistribution and/or modification of my
-contributions to the Fluidity/Imperial College Ocean Model project
-under the terms of the GNU Lesser General Public License as published
-by the Free Software Foundation; either version 2.1 of the License, or
-(at each distributor's option) any later version.
+contributions to the Fluidity project under the terms of the GNU Lesser
+General Public License as published by the Free Software Foundation;
+either version 2.1 of the License, or (at each distributor's option)
+any later version.
 
 Signed:
 Print name:
@@ -49,10 +49,10 @@ CONSENT TO COPYRIGHT LICENSING UNDER THE LGPL
 
 On behalf of name of commercialisation organisation I hereby give my
 consent to the redistribution and/or modification of name of university
-contributions to the Fluidity/Imperial College Ocean Model project
-under the terms of the GNU Lesser General Public License as published
-by the Free Software Foundation; either version 2.1 of the License, or
-(at each distributor's option) any later version.
+contributions to the Fluidity project under the terms of the GNU Lesser
+General Public License as published by the Free Software Foundation;
+either version 2.1 of the License, or (at each distributor's option)
+any later version.
 
 Signed:
 
