@@ -5,7 +5,11 @@ In general it is best to err on the side of caution and get permission from anyo
 
 ## Imperial College
 
-Consent letter blanks can be obtained from David Ham or downloaded here.
+Consent letter blanks can be obtained from David Ham or downloaded from:
+
+* [Letter for preprinted college logo paper (preferred)](https://raw.githubusercontent.com/FluidityProject/copyright/master/Copyrightletter_logo_paper.ps)
+* {{ps|Copyrightletter_plain_paper.ps |Letter for plain paper}}
+* {{tex|Copyrightletter.tex |LaTeX source for the copyright letter}}
 
 ### Staff
 
