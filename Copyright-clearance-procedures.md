@@ -38,7 +38,7 @@ Signed:
 Print name:
 ````
 
-Letter blanks for Imperial College members are at Copyright holders. Contributors from other institutions are encouraged to contribute sample letters for their institutions.
+Letter blanks for Imperial College members are [[available here|Copyright-holders]]. Contributors from other institutions are encouraged to contribute sample letters for their institutions.
 
 ## Institutional copyright consent letters
 
