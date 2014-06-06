@@ -7,5 +7,6 @@ Please see our mailing list also: https://mailman.ic.ac.uk/mailman/listinfo/flui
 * [[FAQs]]
 * [[Post-processing]]
 * [[Obtaining and compiling Fluidity]]
+* [[Training]]
 * [[Migrating from bzr | Migrating-branches-from-bzr]]
 * [[Copyright | Copyright-clearance-procedures ]]
