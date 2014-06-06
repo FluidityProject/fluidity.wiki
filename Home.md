@@ -5,5 +5,6 @@ Contributions to Fluidity are encouraged, but developers should familiarise them
 Please see our mailing list also: https://mailman.ic.ac.uk/mailman/listinfo/fluidity and the searchable archive: https://mailman.ic.ac.uk/mailman/private/fluidity/
 
 * [[FAQs]]
+* [[Post-processing]]
 * [[Migrating from bzr | Migrating-branches-from-bzr]]
 * [[Copyright | Copyright-clearance-procedures ]]
