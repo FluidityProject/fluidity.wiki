@@ -2,5 +2,6 @@
 * [[FAQs]]
 * [[Obtaining and compiling Fluidity]]
 * [[Post-processing]]
+* [[Development, testing & debugging]]
 * [[Training]]
 * [[Copyright|Copyright-clearance-procedures]]
