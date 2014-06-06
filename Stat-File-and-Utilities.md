@@ -80,3 +80,75 @@ Each field recorded in the .stat file can be visualised by selecting the appropr
 There are also controls to zoom in and out, pan and export the plot. The controls are highlighted on the figure below and are (from left to right): Reset view, return to previous view, go to next view, pan plot, zoom in, configure subplots (not relevant here) and save plot.
 
 ![Statplot example](http://fluidityproject.github.io/images/Rect2818.png)
+
+## Fluidity tools
+
+fluidity_tools is a python module which (among other things) implements parsers for .stat files. This enables users to analyse scalar diagnostic values in python. In particular, matplotlib can be used to plot values from .stat files.
+
+fluidity_tools is a python module so run python:
+
+    ipython -pylab
+
+of course you can also use fluidity tools within a python script.
+
+The .stat file is read by a stat_parser so, if we assume that we have a project called cdisk then at the python prompt type:
+
+    from fluidity_tools import stat_parser
+    stat=stat_parser("cdisk.stat")
+
+stat is now a tree of dictionaries containing scalar information the tree is as follows:
+
+````
+--- dt --- value
+ |
+ |- ElapsedTime --- value
+ |
+ |- material_phase_name_a --- Speed --- max 
+ |     |                       |
+ |     |                       |- min
+ |     |                       |
+ |     |                       \- l2norm
+ |     |
+ |     |--------------------- Pressure --- max
+ |     |                       |
+ |     |                       |- min
+ |     |                       |
+ |     |                       |- l2norm
+ |     |                       |
+ |     |                       \- integral
+ |     |
+ |     |--------------------- Temperature --- ...
+ |     .
+ |     .
+ |     .
+ |- material_phase_name_b --- ...
+       |
+       .
+       .
+       .
+````       
+
+For example, the vector of time values at each timestep is
+
+    stat["ElapsedTime"]["value"] 
+
+material_phase_name above refers to the name of whichever material_phase the field you wish to examine is in when the problem has been run with new options. We can examine the list of fields in material_phase_a with:
+
+    stat["BoussinesqFluid"].keys()
+
+So if we want to plot maximum speed against time we would type:
+
+    pylab.plot(stat["ElapsedTime"]["value"], stat["BoussinesqFluid"]["Velocity%magnitude"]["max"])
+    pylab.xlabel("Time")
+    pylab.ylabel("Max Speed")
+    pylab.show()
+
+If run using legacy code then the "1" above refers to the first phase. For most of us there will always only be one phase. We can examine the list of fields in phase 1 with:
+
+    stat["1"].keys()
+
+So if we want to plot maximum speed against time we would type:
+
+    plot(stat["ElapsedTime"]["value"], stat["1"]["Speed"]["max"])
+    xlabel("Time")
+    ylabel("Max Speed")
