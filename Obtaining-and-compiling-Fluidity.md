@@ -1,0 +1,1 @@
+This is a guide on how to obtain and install fluidity.
