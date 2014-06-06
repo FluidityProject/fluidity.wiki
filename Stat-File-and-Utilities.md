@@ -152,3 +152,86 @@ So if we want to plot maximum speed against time we would type:
     plot(stat["ElapsedTime"]["value"], stat["1"]["Speed"]["max"])
     xlabel("Time")
     ylabel("Max Speed")
+
+## Using VTK to generate scatter plots
+
+Gareth has added something to the vtkdiagnostic which allows you to save fluidity data as stdout. This means that you can grab the positions of the nodes, velocity vectors, and scalar data, and look at it elsewhere (e.g. in matlab!). Below are a couple of shell scripts which use this progam to loop through a time series of fluidity output.
+
+### A sample script for running vtkdiagnostic on serial results
+
+````
+#!/bin/bash
+
+vtkdiagnostic="/home/lucy/fluidity/source/bin/vtkdiagnostic-i686-linux-gnu"
+diagnosticArguments1=" --node-positions"
+diagnosticArguments2=" --vtk-arrays=Velocity"
+diagnosticArguments3=" --vtk-arrays=Temperature"
+
+dumpname="HF_comp_CON_8000"
+
+startdumpnumber=1
+enddumpnumber=48
+dumpnumber=${startdumpnumber}
+for ((dumpnumber=$startdumpnumber; dumpnumber <= $enddumpnumber; dumpnumber++))
+do
+    fl2vtu ${dumpname} ${dumpnumber}
+        outputFile1="${dumpname}_${dumpnumber}_nodes.dat"
+        outputFile2="${dumpname}_${dumpnumber}_velocity.dat"
+        outputFile3="${dumpname}_${dumpnumber}_temps.dat"
+
+          $vtkdiagnostic --input ${dumpname}_${dumpnumber}.vtu \
+            $diagnosticArguments1 \
+         >> ${outputFile1}
+
+     $vtkdiagnostic --input ${dumpname}_${dumpnumber}.vtu \
+            $diagnosticArguments2 \
+         >> ${outputFile2}  	  
+
+     $vtkdiagnostic --input ${dumpname}_${dumpnumber}.vtu \
+            $diagnosticArguments3 \
+         >> ${outputFile3}
+done
+````
+
+### A sample script for running vtkdiagnostic on parallel results
+
+````
+#!/bin/bash
+
+vtkdiagnostic="/home/lucy/fluidity/source/bin/vtkdiagnostic-i686-linux-gnu"
+diagnosticArguments1=" --node-positions"
+diagnosticArguments2=" --vtk-arrays=Velocity"
+diagnosticArguments3=" --vtk-arrays=Temperature"
+
+dumpname="HF_comp_COM_8000-G"
+
+startdumpnumber=1
+enddumpnumber=48
+dumpnumber=${startdumpnumber}
+
+for ((dumpnumber=$startdumpnumber; dumpnumber <= $enddumpnumber; dumpnumber++))
+do
+    fl2vtu ${dumpname} ${dumpnumber}
+        startPartition=0
+        endPartition=3
+        outputFile1="${dumpname}_${dumpnumber}_nodes.dat"
+        outputFile2="${dumpname}_${dumpnumber}_velocity.dat"
+        outputFile3="${dumpname}_${dumpnumber}_temps.dat"
+
+        for ((partition=$startPartition; partition <= $endPartition; partition++))
+        do
+        $vtkdiagnostic --input ${dumpname}_${dumpnumber}_${partition}.vtu \
+            $diagnosticArguments1 \
+         >> ${outputFile1}
+
+     $vtkdiagnostic --input ${dumpname}_${dumpnumber}_${partition}.vtu \
+            $diagnosticArguments2 \
+         >> ${outputFile2}
+
+     $vtkdiagnostic --input ${dumpname}_${dumpnumber}_${partition}.vtu \
+            $diagnosticArguments3 \
+         >> ${outputFile3}
+
+        done
+    done
+````
