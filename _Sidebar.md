@@ -2,6 +2,7 @@
 * [[FAQs]]
 * [[Obtaining and compiling Fluidity]]
 * [[Pre-processing]]
+* [[Setting up & running Fluidity]]
 * [[Post-processing]]
 * [[Development, testing & debugging]]
 * [[Training]]
