@@ -53,3 +53,5 @@ Statplot is a python function in the tools directory. To use it type:
     {FLUIDITY PATH}/tools/statplot file.stat
 
 This allows you to plot the quantities saved in the stat file. Simply choose the quantities you wish to plot from the drop down menu.
+
+![Statplot example](http://fluidityproject.github.io/images/Statplot_eg.png)
