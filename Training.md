@@ -1,12 +1,14 @@
-Fluidity Training Course Outline
+## Fluidity Training Course Outline
 
 This training course is designed to get people started with Fluidity. It starts by covering the mathematical and numerical aspects of the finite element method, then moves onto Fluidity itself, including: building Fluidity; setting up simulations and running them; and visualisation. The final day is dedicated to some example simulations and hands-on training.
-[edit]Day 1: FEM in Fluidity
-Theoretical aspects of FEM (90mins) 10-30-1200 - James Percival
-Weak forms of partial differential equations.
-Galerkin finite elements discretisation
-Boundary conditions
-Template:Pdf
+
+### Day 1: FEM in Fluidity
+####Theoretical aspects of FEM (90mins) 10-30-1200 - James Percival
+
+* Weak forms of partial differential equations.
+* Galerkin finite elements discretisation
+* Boundary conditions
+
 1230-1330 Lunch
 Numerical implementation of FEM (90 mins) 1330-1500 - David Ham
 Finite element spaces.
