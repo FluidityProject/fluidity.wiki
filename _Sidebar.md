@@ -1,6 +1,7 @@
 * [Home](https://github.com/FluidityProject/fluidity/wiki)
 * [[FAQs]]
 * [[Obtaining and compiling Fluidity]]
+* [[Pre-processing]]
 * [[Post-processing]]
 * [[Development, testing & debugging]]
 * [[Training]]
