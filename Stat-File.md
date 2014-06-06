@@ -1,4 +1,4 @@
-** The Stat File
+## The Stat File
 
 The stat file contains diagnostics such as the max, min L2 norm and integral values of the fields. The information in the .stat file can be read into python with stat parser. It may be useful to use the interactive ipython shell when you first do this. To read in the information, type:
 
@@ -46,7 +46,7 @@ Another example of a script that plots multiple values from different directorie
     pylab.savefig("log_graph.png")
     pylab.show() 
 
-** statplot
+## statplot
 
 Statplot is a python function in the tools directory. To use it type:
 
