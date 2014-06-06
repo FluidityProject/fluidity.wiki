@@ -182,137 +182,146 @@ while(open (INPUT, "$dumpname")){
 #   print"\n$d\n";
 
 ### A sample script for processing the data
- #!/usr/bin/perl
 
- #next we need to create a file in which to put the diagnosed reults...
+````
+#!/usr/bin/perl
 
- #$raw_data = "ref-small-HYDROS-minus1-D-data";
- $raw_data = "ref-small-HYDROS-minus1-C-data";
- $filename = "para-ref-C";
+#next we need to create a file in which to put the diagnosed reults...
 
- open (INPUT, "$raw_data")  || die("Could not open file!");
- open (OUTPUT1, ">$filename-w_T-proc");
- open (OUTPUT2, ">$filename-dT_dz-proc");
- open (OUTPUT3, ">$filename-vort-proc");
- open (OUTPUT4, ">$filename-EKE-proc");
- open (OUTPUT5, ">$filename-plumes-proc");
+#$raw_data = "ref-small-HYDROS-minus1-D-data";
+$raw_data = "ref-small-HYDROS-minus1-C-data";
+$filename = "para-ref-C";
 
- #extract first line
- while($line = <INPUT>) {
+open (INPUT, "$raw_data")  || die("Could not open file!");
+open (OUTPUT1, ">$filename-w_T-proc");
+open (OUTPUT2, ">$filename-dT_dz-proc");
+open (OUTPUT3, ">$filename-vort-proc");
+open (OUTPUT4, ">$filename-EKE-proc");
+open (OUTPUT5, ">$filename-plumes-proc");
+
+#extract first line
+while($line = <INPUT>) {
 
 
- if($line =~ m/field          17 :/)
- {
- $line =$';
- $line =~ m/\( average/;
- $line =$`;
- print OUTPUT1 "$line \n";
- }
+if($line =~ m/field          17 :/)
+    {
+        $line =$';
+        $line =~ m/\( average/;
+        $line =$`;
+        print OUTPUT1 "$line \n";
+    }
 
- if($line =~ m/field          15 :/)
- {
- $line =$';
- $line =~ m/\( average/;
- $line =$`;
- print OUTPUT2 "$line \n";
- }
+if($line =~ m/field          15 :/)
+    {
+        $line =$';
+        $line =~ m/\( average/;
+        $line =$`;
+        print OUTPUT2 "$line \n";
+    }
 
- if($line =~ m/field          13 :/)
- {
- $line =$';
- $line =~ m/\( average/;
- $line =$`;
- print OUTPUT3 "$line \n";
- }
+if($line =~ m/field          13 :/)
+    {
+        $line =$';
+        $line =~ m/\( average/;
+        $line =$`;
+        print OUTPUT3 "$line \n";
+    }
 
- if($line =~ m/field           9 :/)
- {
- $line =$';
- $line =~ m/\( average/;
- $line =$`;
+if($line =~ m/field           9 :/)
+    {
+        $line =$';
+        $line =~ m/\( average/;
+        $line =$`;
+        print OUTPUT4 "$line \n";
+    }
 
- print OUTPUT4 "$line \n";
- }
-
- if($line =~ m/field          16 :/)
- {
- $line =$';
- $line =~ m/\( average/;
- $line =$`;
- print OUTPUT5 "$line \n";
- }
- }
+if($line =~ m/field          16 :/)
+    {
+        $line =$';
+        $line =~ m/\( average/;
+        $line =$`;
+        print OUTPUT5 "$line \n";
+    }
+}
+````
 This produces text files that are just columns of numbers then plotting them to look like hovmoller plots:
-[edit] A sample script for plotting the data
- % LOAD RESULTS 
 
- cd /misc/xerxes/users/lucy/analysis/DATA2/
+### A sample script for plotting the data
 
- FILE = input('what is the filename?    ','s')
+% LOAD RESULTS 
 
- INPUT_EKE    = load(strcat (FILE, '-EKE-proc'));
- INPUT_vort    = load(strcat (FILE, '-vort-proc'));
- INPUT_dT_dz    = load(strcat (FILE, '-dT_dz-proc'));
- INPUT_w_T    = load(strcat (FILE, '-w_T-proc'));
- INPUT_plumes    = load(strcat (FILE, '-plumes-proc'));
+cd /misc/xerxes/users/lucy/analysis/DATA2/
 
- % make the data all the same size 
+FILE = input('what is the filename?    ','s')
 
- data_size=(48*20);
- %data_size=length(INPUT_EKE);
+INPUT_EKE    = load(strcat (FILE, '-EKE-proc'));
+INPUT_vort    = load(strcat (FILE, '-vort-proc'));
+INPUT_dT_dz    = load(strcat (FILE, '-dT_dz-proc'));
+INPUT_w_T    = load(strcat (FILE, '-w_T-proc'));
+INPUT_plumes    = load(strcat (FILE, '-plumes-proc'));
 
- data_length=(data_size/20);
- data_length=data_length(1);
+% make the data all the same size 
 
- % constants...
- low_Kv=0.1; med_Kv=0.2; high_Kv=0.4;
+data_size=(48*20);
+%data_size=length(INPUT_EKE);
 
- % CALCULATE 
+data_length=(data_size/20);
+data_length=data_length(1);
 
- OUTPUT_EKE=INPUT_EKE(1:data_size)';
- OUTPUT_vort=(INPUT_vort(1:data_size).^(0.5))';
- OUTPUT_HF=(INPUT_w_T(1:data_size)+(med_Kv*INPUT_dT_dz(1:data_size)))';
- OUTPUT_plumes=INPUT_plumes(1:data_size)';
+% constants...
+low_Kv=0.1; med_Kv=0.2; high_Kv=0.4;
 
- %reshaping... 
+% CALCULATE 
 
- OUTPUT_vort=reshape(OUTPUT_vort, 20, data_length);
- OUTPUT_EKE=reshape(OUTPUT_EKE, 20, data_length);
- OUTPUT_HF=reshape(OUTPUT_HF, 20, data_length);
- OUTPUT_plumes=reshape(OUTPUT_plumes, 20, data_length)/(2E8);
+OUTPUT_EKE=INPUT_EKE(1:data_size)';
+OUTPUT_vort=(INPUT_vort(1:data_size).^(0.5))';
+OUTPUT_HF=(INPUT_w_T(1:data_size)+(med_Kv*INPUT_dT_dz(1:data_size)))';
+OUTPUT_plumes=INPUT_plumes(1:data_size)';
 
- depth1=[1:20]';
- depth_fixed_mesh=repmat(depth1,1,data_length);
- depth_fixed_mesh=depth_fixed_mesh*100;
+%reshaping... 
 
- clear time_fixed_mesh;
- time1=(1:1:(data_length));
- for i = 1:20
- time_fixed_mesh(i,:)=time1(1,:);
- end
- clear i; clear time1;
+OUTPUT_vort=reshape(OUTPUT_vort, 20, data_length);
+OUTPUT_EKE=reshape(OUTPUT_EKE, 20, data_length);
+OUTPUT_HF=reshape(OUTPUT_HF, 20, data_length);
+OUTPUT_plumes=reshape(OUTPUT_plumes, 20, data_length)/(2E8);
 
- %plotting... 
+depth1=[1:20]';
+depth_fixed_mesh=repmat(depth1,1,data_length);
+depth_fixed_mesh=depth_fixed_mesh*100;
 
- figure;pcolor(time_fixed_mesh,depth_fixed_mesh,(OUTPUT_HF)); shading flat; caxis([-3E5 0]); colorbar; 
- figure;pcolor(time_fixed_mesh,depth_fixed_mesh,log10(OUTPUT_EKE)); shading flat; caxis([2 7]); colorbar;
- figure;pcolor(time_fixed_mesh,depth_fixed_mesh,log10(OUTPUT_vort)); shading flat; caxis([-2 1]); colorbar;
- figure;pcolor(time_fixed_mesh,depth_fixed_mesh,(OUTPUT_plumes)); shading flat; caxis([0 3]); colorbar;
-[edit] Extracting the data to manipulate in Matlab
+clear time_fixed_mesh;
+time1=(1:1:(data_length));
+for i = 1:20
+time_fixed_mesh(i,:)=time1(1,:);
+end
+clear i; clear time1;
+
+%plotting... 
+
+figure;pcolor(time_fixed_mesh,depth_fixed_mesh,(OUTPUT_HF)); shading flat; caxis([-3E5 0]); colorbar; 
+figure;pcolor(time_fixed_mesh,depth_fixed_mesh,log10(OUTPUT_EKE)); shading flat; caxis([2 7]); colorbar;
+figure;pcolor(time_fixed_mesh,depth_fixed_mesh,log10(OUTPUT_vort)); shading flat; caxis([-2 1]); colorbar;
+figure;pcolor(time_fixed_mesh,depth_fixed_mesh,(OUTPUT_plumes)); shading flat; caxis([0 3]); colorbar;
+````
+
+### Extracting the data to manipulate in Matlab
 
 If you just want to open the raw data in Matlab, Matthew has a version of drawqt that can be used with this script:
-/misc/xerxes/users/lucy/fluidity/bin/drawqt-MATLAB 
- #!/usr/bin/perl
 
- $path = "/misc/xerxes/users/lucy/fluidity/data/Validation--DIR/";
- $filename = "highres-VelSens3-dT300";
- $filename = "single-cool-dummy";
+    /misc/xerxes/users/lucy/fluidity/bin/drawqt-MATLAB 
 
- $file = "$path$filename";
+````
+#!/usr/bin/perl
 
- $d = 71; 
+$path = "/misc/xerxes/users/lucy/fluidity/data/Validation--DIR/";
+$filename = "highres-VelSens3-dT300";
+$filename = "single-cool-dummy";
 
- $dumpname = "$filename.d.$d.gz" ; 
+$file = "$path$filename";
+
+$d = 71; 
+
+$dumpname = "$filename.d.$d.gz" ; 
  while(open (INPUT, "$dumpname")){ 
 	close (INPUT);
 
