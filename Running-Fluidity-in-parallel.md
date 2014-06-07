@@ -8,9 +8,9 @@ Generating a Mesh
 
 Meshes can be generated using any program that outputs triangle meshes, or outputs mesh formats that can be converted to triangle. In particular, there are conversion programs for:
 
-* [[Local:Mesh_generation_with_gmsh | Gmsh]] - gmsh2triangle in tools
+* [[Mesh_generation_with_gmsh | Gmsh]] - gmsh2triangle in tools
 * GiD - gid2triangle, part of fltools
-* [[Local:Gem2triangle | GEM]] - gem2triangle, part of fltools in the legacy branch
+* [[Gem2triangle | GEM]] - gem2triangle, part of fltools in the legacy branch
 
 All surfaces on which boundary conditions are applied should have appropriate boundary IDs, and if multiple regions are used then mesh regions should be assigned appropriate region IDs. See respective mesh generator pages for instructions on how to do this.
 
@@ -88,11 +88,10 @@ The best way to view the output is using paraview. Simply open the .ptvu file.
 
 On cx1, you will need to load the paraview module: module load paraview/3.4.0
 
-=== Limitations / Known Issues ===
+Limitations / Known Issues
+--------------------------
 
 * Only one from_file mesh may be specified.
-
-[[Category:new Fluidity structure|Parallel]]
 
 GEM Options Parallel
 ====================
