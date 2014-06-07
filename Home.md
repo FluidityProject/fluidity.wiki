@@ -10,6 +10,6 @@ Please see our mailing list also: https://mailman.ic.ac.uk/mailman/listinfo/flui
 * [[Setting up & running Fluidity]]
 * [[Post-processing]]
 * [[Development, testing & debugging]]
-* [[Training]]
+* [[Documentation-and-training]]
 * [[Migrating from bzr | Migrating-branches-from-bzr]]
 * [[Copyright | Copyright-clearance-procedures ]]

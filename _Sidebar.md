@@ -5,5 +5,5 @@
 * [[Setting up & running Fluidity]]
 * [[Post-processing]]
 * [[Development, testing & debugging]]
-* [[Training]]
+* [[Documentation and training]]
 * [[Copyright|Copyright-clearance-procedures]]
