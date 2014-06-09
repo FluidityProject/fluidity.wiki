@@ -1,6 +1,6 @@
 ## Analysing fluidity output in NumPy/SciPy using vtktools 
 
-The Python module Vtktools allows you to analyse the output data of fluidity (vtu files) such as scalar fields, vector fields and nodal positions, into NumPy arrays using python. [http://www.scipy.org/more_about_SciPy SciPy and NumPy] form a very powerfull Python library that can be used for all kinds of mathematical analysis. For those of you who are used to do their analysis in Matlab: SciPy/NumPy provides (almost) all of the functionality of Matlab (arrays, matrices and all possible operations and function for them) and combines it with the superior language of Python. If you don't know any Python yet, the basic use of array operations in NumPy is actually [http://www.scipy.org/NumPy_for_Matlab_Users quite similar to Matlab].
+The Python module Vtktools allows you to analyse the output data of fluidity (vtu files) such as scalar fields, vector fields and nodal positions, into NumPy arrays using python. [SciPy and NumPy](http://www.scipy.org/more_about_SciPy) form a very powerfull Python library that can be used for all kinds of mathematical analysis. For those of you who are used to do their analysis in Matlab: SciPy/NumPy provides (almost) all of the functionality of Matlab (arrays, matrices and all possible operations and function for them) and combines it with the superior language of Python. If you don't know any Python yet, the basic use of array operations in NumPy is actually [quite similar to Matlab](http://www.scipy.org/NumPy_for_Matlab_Users).
 
 ##  Using vtktools
 
