@@ -26,7 +26,6 @@ At this stage, scalar and vector quantities can be extracted. Pressure is extrac
  uvw=ug.GetVectorField('Velocity')
 
 It is possible to add a field to the vtu object. It is also very simple to add new fields to the vtu object. If we want for instance the square of the pressure as an extra field we do: 
-
  psq=p**2
  ug.AddScalarField('PressureSquared', psq)
  
