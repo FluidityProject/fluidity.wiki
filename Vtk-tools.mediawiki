@@ -29,9 +29,7 @@ It is possible to add a field to the vtu object. It is also very simple to add n
  
  psq=p**2
  ug.AddScalarField('PressureSquared', psq)
- 
-Finally if we want to write the changed vtu object which also contains the new field PressureSquared. The new vtu
-file can then be opened in Mayavi or Paraview, and the new field will be available for visual analysis.
+Finally if we want to write the changed vtu object which also contains the new field PressureSquared. The new vtu file can then be opened in Mayavi or Paraview, and the new field will be available for visual analysis.
 
  ug.Write()
 
