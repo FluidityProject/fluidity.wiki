@@ -1,8 +1,8 @@
-## Analysing fluidity output in NumPy/SciPy using vtktools 
+### Analysing fluidity output in NumPy/SciPy using vtktools 
 
 The Python module Vtktools allows you to analyse the output data of fluidity (vtu files) such as scalar fields, vector fields and nodal positions, into NumPy arrays using python. [SciPy and NumPy](http://www.scipy.org/more_about_SciPy) form a very powerfull Python library that can be used for all kinds of mathematical analysis. For those of you who are used to do their analysis in Matlab: SciPy/NumPy provides (almost) all of the functionality of Matlab (arrays, matrices and all possible operations and function for them) and combines it with the superior language of Python. If you don't know any Python yet, the basic use of array operations in NumPy is actually [quite similar to Matlab](http://www.scipy.org/NumPy_for_Matlab_Users).
 
-##  Using vtktools
+###  Using vtktools
 
 Initially, it will probably be easier to use the interactive interface ipython. The following script imports the vtktools module into python 
 
@@ -37,7 +37,7 @@ By not specifying a filename, the original vtu file will be overwritten, but sin
 
 For an overview of all possibilities of vtktools.vtu:
   help('vtktools.vtu')
-## Example usage of NumPy and vtktools
+### Example usage of NumPy and vtktools
 
 
 The following subtracts a linear temperature profile from the linear stratified flow past
@@ -80,7 +80,7 @@ Vtktools output an array with the values of all the fields at each point of the 
 
 The script reads again the data in a vtu file using vtktools' method "vtu". Then, it sets the desired x and y co-ordinates by putting them into an array, and uses the function "meshgrid" to create a mesh of size determined by the properties of that array. This mesh will then have its points evenly distributed in space, as required. Once the z coordinate is set to zero to deal with the 2-dimensional problem, the individual 1-dimensional arrays corresponding to the three Cartesian coordinates are zipped together. A 3-dimensional array in space, called "pts", is then created. Now, field data can be probed with the "ProbeData" method, and assigned to the evenly distributed points in space of coordinates stored in the "pts" array.
 
-## Python tips
+### Python tips
 
 The following can be used to ensure that filenames are treated in the correct order, i.e. nicely sorted so filename_100.vtu comes after filename_33.vtu for example, taken from http://www.codinghorror.com/blog/archives/001018.html.
 
