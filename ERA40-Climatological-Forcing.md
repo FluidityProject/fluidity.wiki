@@ -2,7 +2,7 @@
 
 Fluidity can use ERA40 climatological data as forcing in simulations.
 
-This page will guide you through a few things you need to do before adding ocean forcing to a run:
+This page will guide you through a few things you need to do before adding ocean forcing to a run
 
 
 # Useful tools
