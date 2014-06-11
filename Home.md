@@ -5,8 +5,11 @@ Contributions to Fluidity are encouraged, but developers should familiarise them
 Please see our mailing list also: https://mailman.ic.ac.uk/mailman/listinfo/fluidity and the searchable archive: https://mailman.ic.ac.uk/mailman/private/fluidity/
 
 * [[FAQs]]
-* [[Post-processing]]
 * [[Obtaining and compiling Fluidity]]
-* [[Training]]
+* [[Pre-processing]]
+* [[Setting up & running Fluidity]]
+* [[Post-processing]]
+* [[Development, testing & debugging]]
+* [[Documentation and training]]
 * [[Migrating from bzr | Migrating-branches-from-bzr]]
 * [[Copyright | Copyright-clearance-procedures ]]
