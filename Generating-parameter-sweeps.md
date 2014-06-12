@@ -11,11 +11,13 @@ Take a directory which contains everything you need for a simulation; mesh files
     NAME; spud_path; colon:seperated:parameter:values
     NAME2; spud_path2; colon:seperated:parameter:values
 
-The values should be in "Python" format, e.g. a tensor is [[0,0,1],[3,5,23],[34,6,2]]. The spud path can be copied from diamond (i.e. click on the parameter you wish to vary and click "copy path"). The name is a human readable name that will be used in the output files.
+The values should be in "Python" format, e.g. a tensor is `[[0,0,1],[3,5,23],[34,6,2]]`. The spud path can be copied from diamond (i.e. click on the parameter you wish to vary and click "copy path"). The name is a human readable name that will be used in the output files.
 
 An example parameter file is:
 
-    MinEdge; /mesh_adaptivity/hr_adaptivity/tensor_field:: MinimumEdgeLengths/anisotropic_symmetric/constant; [[100,0,0],[0,100,0],[0,0,0.5]]:[[100,0,0],[0,100,0],[0,0,1]]:[[100,0,0],[0,100,0],[0,0,2]] PertRhoErr; /material_phase:: Fluid/scalar_field:: PerturbationDensity/ diagnostic/adaptivity_options/relative_measure/scalar_field:: InterpolationErrorBound/prescribed/value:: WholeMesh/constant; 0.01: 0.05: 0.1 Initial Vel; /material_phase:: Fluid/vector_field::Velocity/prognostic/initial_condition:: WholeMesh/constant; [0.0,0.0,0.0]:[0.0,0.1,0.0]
+    MinEdge; /mesh_adaptivity/hr_adaptivity/tensor_field::MinimumEdgeLengths/anisotropic_symmetric/constant; [[100,0,0],[0,100,0],[0,0,0.5]]:[[100,0,0],[0,100,0],[0,0,1]]:[[100,0,0],[0,100,0],[0,0,2]]
+    PertRhoErr; /material_phase::Fluid/scalar_field::PerturbationDensity/diagnostic/adaptivity_options/relative_measure/scalar_field:: InterpolationErrorBound/prescribed/value:: WholeMesh/constant; 0.01: 0.05: 0.1
+    Initial Vel; /material_phase:: Fluid/vector_field::Velocity/prognostic/initial_condition::WholeMesh/constant; [0.0,0.0,0.0]:[0.0,0.1,0.0]
 
 Which varies a tensor (min edge length), a scalar (the interpolation error on perturbation density), and a vector (the initial velocity field).
 
