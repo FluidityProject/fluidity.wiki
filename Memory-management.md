@@ -16,19 +16,19 @@ The following example displays the use of automatic arrays:
 
 ***
 
-subroutine array_example(vector, scalar)
-  ! A subroutine showing the use of automatic arrays.
-  real, dimension(:), intent(inout) :: vector
-  integer, intent(in) :: scalar
+    subroutine array_example(vector, scalar)
+      ! A subroutine showing the use of automatic arrays.
+      real, dimension(:), intent(inout) :: vector
+      integer, intent(in) :: scalar
   
-  ! A local array the same size as vector
-  real, dimension(size(vector)) :: local_vector1
-  ! A local array who's size is calculated from scalar.
-  logical, dimension(2*scalar+1) :: local_vector2
+      ! A local array the same size as vector
+      real, dimension(size(vector)) :: local_vector1
+      ! A local array who's size is calculated from scalar.
+      logical, dimension(2*scalar+1) :: local_vector2
   
-  ---- the code goes here ----
+      ---- the code goes here ----
 
-end subroutine array_example
+    end subroutine array_example
 
 ***
 
