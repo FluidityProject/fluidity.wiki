@@ -36,14 +36,18 @@ It is also possible to import only part of a module:
 this usage is particularly appropriate for the Global_parameters module.
 ## Compilation details
 For obsure reasons to do with the way that Makefiles work, it is advantageous to name the files containing modules with a leading capital letter.
+
 Because of the explicit access to the names of a module which comes with using that module, it is essential that each module is built before any of the program units which use it. This can be achieved in fluidity in two ways:
 * A module can be placed in a directory which is compiled before the directory which contains the program units which use the module. For modules containing utility routines not tied to a particular part of fluidity, the f90modules directory is a suitable choice.
 * Where the module and the using program unit are in the same directory, a dependency rule can be added to the Makefile.in in that directory.
 
 Such dependencies take the form:
-using_file.o : Module_name.o
+
+    using_file.o : Module_name.o
+
 This indicates that using_file is not to be built until Module_name.o is available and, further, that using_file.o should be rebuilt every time Module_name.o is rebuilt.
-Remember to rerun configure after editing Makefile.in.
+
+Remember to rerun 'configure after editing Makefile.in.
 Benefits of modules
 As well as being a mechanism for code structure, modules offer a number of concrete benefits:
 Compile-time checking of procedure calls is enabled so that errors due to argument mismatches will be caught earlier.
