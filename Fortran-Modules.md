@@ -15,25 +15,31 @@ Modules provide a mechanism for grouping data, procedures and data types in one 
     end module module_name
 
 The declarations part of the module can contain anything which you could declare in the declarations part of a subroutine. Any variables and types which are declared here will be available in any of the procedures declared in the module as well as anywhere where the module is used. It is almost always advisable to give the save attribute to any variables used in the module as this prevents the variables becoming undefined if control passes to a program unit which does not use the module.
+
 The procedures part of the module can contain any function or subroutine declaration. Module procedures are similar to external procedures in that they can contain internal procedures. The syntax of the contains keyword is the same as for external procedures and so it must be omitted if the module contains no procedures (this requirement is removed in Fortran 2003).
-Accessing modules
+## Accessing modules
 Unlike external procedures, module procedures are not automatically available to be called from other procedures. Any module or procedure which needs to access the module must use it:
-module user_module
-use module_name
-! Note that use statements must be the first things in the scoping unit.
-implicit none
 
----- Other code using the contents of module_name ----
+    module user_module
+    use module_name
+    ! Note that use statements must be the first things in the scoping unit.
+    implicit none
 
-end module user_module
+    ---- Other code using the contents of module_name ----
+
+    end module user_module
+
 It is also possible to import only part of a module:
-use module_name only: some_name, some_other_name
+
+    use module_name only: some_name, some_other_name
+
 this usage is particularly appropriate for the Global_parameters module.
-Compilation details
+## Compilation details
 For obsure reasons to do with the way that Makefiles work, it is advantageous to name the files containing modules with a leading capital letter.
 Because of the explicit access to the names of a module which comes with using that module, it is essential that each module is built before any of the program units which use it. This can be achieved in fluidity in two ways:
-A module can be placed in a directory which is compiled before the directory which contains the program units which use the module. For modules containing utility routines not tied to a particular part of fluidity, the f90modules directory is a suitable choice.
-Where the module and the using program unit are in the same directory, a dependency rule can be added to the Makefile.in in that directory.
+* A module can be placed in a directory which is compiled before the directory which contains the program units which use the module. For modules containing utility routines not tied to a particular part of fluidity, the f90modules directory is a suitable choice.
+* Where the module and the using program unit are in the same directory, a dependency rule can be added to the Makefile.in in that directory.
+
 Such dependencies take the form:
 using_file.o : Module_name.o
 This indicates that using_file is not to be built until Module_name.o is available and, further, that using_file.o should be rebuilt every time Module_name.o is rebuilt.
