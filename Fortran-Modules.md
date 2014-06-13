@@ -3,6 +3,7 @@ All procedures should be placed in modules to ensure that explicit interfaces ar
 In addition, modules make common blocks obsolete. All variables which must be used by more than one program unit or which must persist when control passes away from fluidity must be placed in modules.
 # Tutorial
 Modules provide a mechanism for grouping data, procedures and data types in one package which may be accessed by other programming units. Modules take the following form:
+
     module module_name
 
     ---- Declarations go here ----
@@ -12,6 +13,7 @@ Modules provide a mechanism for grouping data, procedures and data types in one 
     ---- Procedures go here ----
 
     end module module_name
+
 The declarations part of the module can contain anything which you could declare in the declarations part of a subroutine. Any variables and types which are declared here will be available in any of the procedures declared in the module as well as anywhere where the module is used. It is almost always advisable to give the save attribute to any variables used in the module as this prevents the variables becoming undefined if control passes to a program unit which does not use the module.
 The procedures part of the module can contain any function or subroutine declaration. Module procedures are similar to external procedures in that they can contain internal procedures. The syntax of the contains keyword is the same as for external procedures and so it must be omitted if the module contains no procedures (this requirement is removed in Fortran 2003).
 Accessing modules
