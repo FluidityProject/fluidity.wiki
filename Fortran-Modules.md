@@ -47,19 +47,22 @@ Such dependencies take the form:
 
 This indicates that using_file is not to be built until Module_name.o is available and, further, that using_file.o should be rebuilt every time Module_name.o is rebuilt.
 
-Remember to rerun 'configure after editing Makefile.in.
-Benefits of modules
+Remember to rerun 'configure' after editing Makefile.in.
+## Benefits of modules
 As well as being a mechanism for code structure, modules offer a number of concrete benefits:
 Compile-time checking of procedure calls is enabled so that errors due to argument mismatches will be caught earlier.
+
 Module variables enable access to data such as global model parameters thereby reducing length of argument lists. This is achieved without the problems associated with common blocks.
 Derived data types can be shared between program units.
+
 Modules enable proper namespace control so that name clashes are avoided or more easily overcome.
-"Global" variables in modules
-The policy on module variables (i.e. variables declared on the top of a module before the 'contains'):
-1) Don't use them! The reason is that they act like global variables, so that:
-it's hard to follow the data-flow, i.e. where they are set, used, changed
-quite often an implicit assumption is made (without realizing it) that the variable is related to an object of which there can currently only be one. In the past, we've had quite a few cases, where we initially thought: oh we'll only ever have one external mesh, one Coordinate field, one free surface, one such and such input file, etc. etc.- and later on had to go through quite a lot of pain to fix this when this was no longer true.
-2) There are only a few currently accepted exceptions
+## "Global" variables in modules
+The policy on module variables (i.e. variables declared on the top of a module before the "contains"):
+* Don't use them! The reason is that they act like global variables, so that:
+** it's hard to follow the data-flow, i.e. where they are set, used, changed
+quite often an implicit assumption is made (without realizing it) that the variable is related to an object of which there can currently only be one. 
+** In the past, we've had quite a few cases, where we initially thought: oh we'll only ever have one external mesh, one Coordinate field, one free surface, one such and such input file, etc. etc.- and later on had to go through quite a lot of pain to fix this when this was no longer true.
+* There are only a few currently accepted exceptions
 there's some caching in the very low level code parts of femtools (code you usually won't have to worry about)
 some global parameters that are only set once at the very beginning of the run
 in the assembly code, to avoid having to read the option tree for each element, options are typically read before the element loop and stored in variables. To avoid having to pass these through all the different subroutines inside the element loop, they may be stored in module variables, provided that:
