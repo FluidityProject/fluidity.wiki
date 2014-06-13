@@ -59,9 +59,11 @@ Modules enable proper namespace control so that name clashes are avoided or more
 ## "Global" variables in modules
 The policy on module variables (i.e. variables declared on the top of a module before the "contains"):
 * Don't use them! The reason is that they act like global variables, so that:
-** it's hard to follow the data-flow, i.e. where they are set, used, changed
+
+- it's hard to follow the data-flow, i.e. where they are set, used, changed
 quite often an implicit assumption is made (without realizing it) that the variable is related to an object of which there can currently only be one. 
-** In the past, we've had quite a few cases, where we initially thought: oh we'll only ever have one external mesh, one Coordinate field, one free surface, one such and such input file, etc. etc.- and later on had to go through quite a lot of pain to fix this when this was no longer true.
+
+- In the past, we've had quite a few cases, where we initially thought: oh we'll only ever have one external mesh, one Coordinate field, one free surface, one such and such input file, etc. etc.- and later on had to go through quite a lot of pain to fix this when this was no longer true.
 * There are only a few currently accepted exceptions
 there's some caching in the very low level code parts of femtools (code you usually won't have to worry about)
 some global parameters that are only set once at the very beginning of the run
