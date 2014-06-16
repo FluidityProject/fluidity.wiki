@@ -57,7 +57,7 @@ Derived data types can be shared between program units.
 
 * Modules enable proper namespace control so that name clashes are avoided or more easily overcome.
 ## "Global" variables in modules
-Global variables are declared on the top of a module before the "contains".  Our policy is that it not acceptable to use global variables within modules, but for some very particular exceptions:  
+Global variables are declared on the top of a module before the "contains".  Our policy is that it not acceptable to use global variables within modules, except in some very particular circumstances:  
 
 * there's some caching in the very low level code parts of femtools (code you usually won't have to worry about)
 
