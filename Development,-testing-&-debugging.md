@@ -3,3 +3,4 @@ This section of the wiki focuses on Fluidity development. Although the content i
 * [[Memory Management]]
 * [[Exiting due to error: FLAbort vs FLExit]]
 * [[Fortran Modules]]
+* [[Writing up a Fluidity example]]
