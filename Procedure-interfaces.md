@@ -1,4 +1,3 @@
-# Procedure interfaces
 ## Coding rules
 ### Length of argument lists
 Function and subroutine calls with many arguments are difficult to understand and cause many programming errors. Procedure interfaces should therefore be kept as short as possible. As a guideline, most procedures should have less than half a dozen arguments and very few procedures should have more than about a dozen. See the tutorial below for ways to reduce the length of argument lists.
