@@ -1,4 +1,4 @@
-Welcome to the Fluidity wiki.
+# Welcome to the Fluidity wiki.
 
 Contributions to Fluidity are encouraged, but developers should familiarise themselves with the policies pertaining to Fluidity before starting development. Specifically, membership of the Developers team which allows commits to the Fluidity master branch is restricted to people who have signed a Fluidity copyright form, and all commits to master should follow the guidelines laid out in the [[commit FAQ | FAQ:-Commit-policy-for-master ]]
 
