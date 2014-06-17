@@ -42,19 +42,19 @@ You may wish to experiment with enabling `slope_limiter` under `discontinuous_ga
 
 The CoordinateMesh is usually uploaded from a GMSH or triangle file: 
 
-[[Image:CoordinateMesh.png|800px|center]]
+[[images/P1DGP2/800px-CoordinateMesh.png]]
 
 Alternatively, if you wish to use a 3d extruded mesh you may wish to extrude within fluidity.  In that case you must read in a 2d mesh and use this to create a 3d extruded CoordinateMesh as shown below.
 
-[[Image:2dextrude.png | 800px| center]]
+[[images/P1DGP2/800px-2dextrude.png ]]
 
 The VelocityMesh is created from the CoordinateMesh.  The `mesh_continuity option` is changed to `discontinuous_galerkin`.
 
-[[Image:VelocityMesh.png|800px|center]]
+[[images/P1DGP2/800px-VelocityMesh.png]]
 
 The PressureMesh is also created from the CoordinateMesh.  The `mesh_shape/polynomial_order` option is set to 2.
 
-[[Image:PressureMesh.png|800px|center]]
+[[images/P1DGP2/800px-PressureMesh.png]]
 
 The quadrature degree is usually set to max(2deg_u +1, 2deg_p), where deg_u is the polynomial order of u and deg_p is the polynomial order of p. In this case, the quadrature is 4.
 
