@@ -74,6 +74,6 @@ Select `continuous_galerkin` under `spatial_discretisation`.
 
 ### Temperature/Salinity ###
 
-If you wish to use continuous Galerkin or control volumes you will need to select the CoordinateMesh.  If you wish to use discontinuous Galerkin, then use the VelocityMesh (probably default).  Then select your chosen discretisation under spatial_discretisation. 
+If you wish to use continuous Galerkin or control volumes you will need to select the CoordinateMesh.  If you wish to use discontinuous Galerkin, then use the VelocityMesh (probably default).  Then select your chosen discretisation under `spatial_discretisation`. 
 
 As with velocity, if you are using discontinuous galerkin spatial discretisation you may set the discontinuous galerkin options under temporal discretisation, which allow you to set options relating to subcycling.  This is not compulsory.
