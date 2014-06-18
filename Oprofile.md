@@ -87,9 +87,14 @@ Ignoring the specific details, it lists the subroutines in order of how many sam
 ### Annotated source
 
 The real power of oprofile comes when it is able to associate the samples with lines of source code. To do this, the binary must be compiled with debugging symbols. Use
+
+````
  opannotate --source --output-dir=annotated /path/to/binary
+````
+
 This will generate a directory called 'annotated' which will contain all the source code which oprofile can identify. If you compiled your binary in /home/pfarrell/source/program, then the annotated source will be located in annotated/home/pfarrell/source/program. The source code will look something like
 
+````
  ...
                :static uint64_t pop_buffer_value(struct transient * trans)
  11510  1.9661 :{ /* pop_buffer_value total:  89901 15.3566 */
@@ -106,32 +111,38 @@ This will generate a directory called 'annotated' which will contain all the sou
                :        return val;
  10454  1.7857 :}
  ...
+````
 
 The information before the : on the left is the annotation. The first number refers to the number of samples associated with each line. The second number is the percentage of the total samples associated with each line. As you can imagine, this information is very useful for identifying lines that miss cache, or branch mispredictions.
 
 If samples are associated with a function declaration (i.e., not with lines of source code inside the function definition, but where the function interface is defined), then it means that those samples occurred during the initialisation and finalisation of the function. To see in more detail exactly where, try looking at the assembly output. To do this, use
+
+````
  opannotate --source --assembly /path/to/binary > assembly.out 2>&1
+````
+
 This will take a while, as it has to disassemble the entire binary (and since fluidity binaries are generally huge, this can take up to an hour on a slower machine). But it might be worth it; the information may be invaluable for optimisation.
 
-There are some caveats. See [http://oprofile.sourceforge.net/doc/interpreting.html the oprofile manual page] for details. In particular, the line association is not perfect; it can assign blame incorrectly due to hardware latencies. Use your common sense.
+There are some caveats. See the the oprofile manual page at http://oprofile.sourceforge.net/doc/interpreting.html for details. In particular, the line association is not perfect; it can assign blame incorrectly due to hardware latencies. Use your common sense.
 
-=== Call graph ===
+### Call graph
 
 By default oprofile may be configured with a maximum call graph depth of 0 (not terribly useful). You can see your current maximum call graph depth with:
 
+````
   sudo opcontrol --status
+````
 
 and change it if required with:
 
+````
   sudo opcontrol --callgraph=DEPTH
+````
 
 After running under oprofile a call graph can be generated with:
 
+````
   sudo opreport -c /path/to/binary
+````
 
 The availability of the callgraph functionality is dependent upon your platform and kernel version.
-
-==Important note==
-Both the versions in intrepid (0.9.3) and debian unstable (0.9.4+cvs...) are badly bugged; in my experience, the oprofiled regularly segfaults, or misses any sampling information entirely, or refuses to give it to you when it has it.
-
-0.9.5 appears to be better, but still suffers from the oprofiled segfaulting occasionally.
