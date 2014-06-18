@@ -6,3 +6,4 @@ This section of the wiki focuses on Fluidity development. Although the content i
 * [[Writing up a Fluidity example]]
 * [[Procedure interfaces]]
 * [[Source Form]]
+* [[Adding new diagnostic fields]]
