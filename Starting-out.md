@@ -1,31 +1,26 @@
-This page assumes that you have your system set up with Ubuntu, version 12.04 'Precise', the current Ubuntu LTS (Long Term Support) release. Unfortunately, due to very limited staffing on the Fluidity project we only support the 'quickstart' method on Ubuntu at present.
+## Installing fluidity
 
-==Check out and compile fluidity==
+Fluidity supports Fedora, Red Hat Enterprise Linux, Ubuntu LTS, and OpenSuSE for binary installers. Find instructions in the relevant FAQ:
 
-For the following, you will need to have 'sudo' (administrative) rights for your computer. If you don't have this, please ask your systems manager to run the following commands for you.
-
-First, tell your computer about the Fluidity package archive:
-
- sudo apt-add-repository ppa:fluidity-core/ppa
-
-Then update your computer to read the Fluidity repository contents:
-
- sudo apt-get update
-
-Finally, install Fluidity:
-
- sudo apt-get install fluidity
+* [[ How do I install Fluidity on Enterprise Linux (Red Hat based) ? | FAQ:-How-do-I-install-Fluidity-on-Enterprise-Linux-(Red-Hat-based)-? ]]
+* [[ How do I install Fluidity on OpenSuSE? | FAQ:-How-do-I-install-Fluidity-on-OpenSuSE? ]]
+* [[ How do I install Fluidity on Fedora? | FAQ:-How-do-I-install-Fluidity-on-Fedora? ]]
+* [[ How do I install Fluidity on Ubuntu LTS? | FAQ:-How-do-I-install-Fluidity-on-Ubuntu-LTS? ]]
 
 This will install Fluidity as well as the key additional software (such as diamond and gmsh) needed to set up and run Fluidity. Your computer should now be set up to run Fluidity!
 
-==Using diamond to create a flml file that is input into Fluidity==
+## Using diamond to create a flml file that is input into Fluidity
 
-The options file that is input into Fluidity uses [[Spud | spud]] (here are some slides [[File:SpudDiamondFLML.pdf]]).  There is more information on spud in the libspud manual, which can be [http://bazaar.launchpad.net/~spud/spud/trunk/download/head:/358%4018f9825f-b44c-0410-b6f0-d2c50de112f6:trunk%252Fdoc%252Fspud_manual.pdf/spud_manual.pdf downloaded from this link].
+The options file that is input into Fluidity uses spud.  There is more information on spud in the libspud manual, which can be [downloaded from this link](http://bazaar.launchpad.net/~spud/spud/trunk/download/head:/358%4018f9825f-b44c-0410-b6f0-d2c50de112f6:trunk%252Fdoc%252Fspud_manual.pdf/spud_manual.pdf).
 
 The .flml  input files may be created and edited using diamond.
 
 First open diamond in the directory that you wish to run your problem from. Type:
+
+````
  diamond foo.flml
+````
+
 This will open the file foo.flml or create a new file called foo.flml if it does not already exist.  You may wish to run a test first.  These are available in the tests directory in your fluidity folder.  When you open diamond, all the options that need to be filled in are highlighted in blue.  If you open a new flml file it will look like this:
 
 [[File:Newflml.png | 1000px]]
@@ -33,7 +28,7 @@ This will open the file foo.flml or create a new file called foo.flml if it does
 If you click on the arrows at the left hand side, more options will be displayed underneath.
 The greyed out options are switched off.  To switch them on, click on the plus signs at the right hand side.  The blue options are switched on, but still need values filling in - do not run Fluidity with some options blue.  Black options are complete.  The asterisk next to the file name is an indication that the file is unsaved.  To save after adding a number or value, either click on store data and then file / save, or type control s.
 
-===Setting up a simple problem===
+### Setting up a simple problem
 
 This section will focus on a simple small-scale fluid dynamics problem with no rotation.  In order to set up a simple P1P1 (polynomial order one), continuous galerkin problem you need certain options to be set.  
 
@@ -50,17 +45,19 @@ This section will focus on a simple small-scale fluid dynamics problem with no r
 
 [[File:VelocityPressuremesh.png | 1000px]]
 
-===IO and timestepping options===
+### IO and timestepping options
+
 * io contains options on the dump period (the amount of time or number of timesteps between vtu dumps) and checkpointing.  Checkpointing is the option to save mesh files as well as a flml and vtus of the fields at a particular point in the simulation so that you can start it again from that point.
 * Timestepping options include the timestep and start time etc, they are fairly self-explanatory
 
-===Material Phase===
+### Material Phase
+
 * There can be more than one material phase for multiphase flow, but for simple problems and many ocean problems there is only one.
 * The Velocity is the only field selected by default.  It is a prognostic field (the momentum equation is solved for velocity as detailed in the Fluidity manual).  You would normally add pressure and also one or more tracers (scalar fields such as temperature and salinity).  These are added in the normal way (by clicking on the plus signs) and all the options that must be filled in are coloured blue.
 * The density field will not affect your results.  If you wish you can set it as a diagnostic field (this will calculate the value of the density from the other fields, it will not solve an equation for density).
 * You may want geostrophic pressure setting. 
 
-You will have to set initial conditions for the fields, which can be done using [[Initialise_From_Python | python]] or from a [[Initialise_From_File | file]].
+You will have to set initial conditions for the fields, which can be done using [[Initialise from python]] or [[Initialise from file]].
 
 You also need to set solvers.  More information on this is available in the manual.
 
