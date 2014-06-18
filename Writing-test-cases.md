@@ -1,14 +1,14 @@
-= Why  write a test case? =
+## Why  write a test case?
 
 There are a number of good reasons why it's worth writing a test case that checks typical behaviour for the kinds of problems you are interested in:
 
 * if you have a test case checked into fluidity, it's easy for you, or anyone else, to run it, hence checking for problems in fluidity in the most convenient way;
-* in particular, if your test case runs quickly enough, it can be included in the suite of tests that are run automatically by the buildbot every time a change is made to fluidity trunk - you will know very quickly if someone has broken fluidity in such a way that will affect the kinds of problem that <I>you</I> are interested in;
-* if you have a longer test case that won't be run by buildbot at every commit, and you update your fluidity from launchpad only to find it's broken, you can automate the search to [[Local:When did it break|find out which commit broke it]].
+* in particular, if your test case runs quickly enough, it can be included in the suite of tests that are run automatically by the buildbot every time a change is made to fluidity trunk - you will know very quickly if someone has broken fluidity in such a way that will affect the kinds of problem that _you_ are interested in
 
-= Overview =
+## Overview 
 
 A test case consists of two things:
+
 * A problem to run (a flml file, any generic functions, etc)
 * A way to check if the problem ran correctly
 
@@ -20,13 +20,13 @@ For example you might wish to consider:
 
 The test case will be run on buildbot by the test harness and can also be run locally.
 
-To examine how to write a test case, we're going to take a look
-at the cdisk_2d_dg test case from the fluidity trunk (tests/cdisk_2d_dg). It is a very simple example that sets up a concentration of tracer and advects and diffuses it around and then tests that the tracer is conserved.
+To examine how to write a test case, we're going to take a look at the cdisk_2d_dg test case from the fluidity trunk (tests/cdisk_2d_dg). It is a very simple example that sets up a concentration of tracer and advects and diffuses it around and then tests that the tracer is conserved.
 
-= What does a test case look like? =
+## What does a test case look like?
 
 Let's examine the contents of the tests/cdisk_2d_dg directory.
 
+````
  [FLUIDITY_PATH]$ ls -l tests/cdisk_2d_dg/
  total 228
  -rw-r--r-- 1 skramer skramer    777 2009-01-29 12:07 cdisk_2d_dg.xml
@@ -37,11 +37,17 @@ Let's examine the contents of the tests/cdisk_2d_dg directory.
  [FLUIDITY_PATH]$ ls -l tests/cdisk_2d_dg/src
  total 196
  -rw-r--r-- 1 skramer skramer    412 2008-09-23 11:05 cdisk.geo
+````
 
 Let's take each of these in turn:
+
 * the src/ subdirectory of tests/cdisk_2d_dg: this contains the mesh file, in this case just the .geo file that serves as input for gmsh, and any extra files that may be needed to setup the problem.
 * cdisk.flml this is the fluidity options file to run the problem with fluidity.
-* Makefile: A Makefile is a way of grouping together commands that do a particular thing. The test harness needs to know how to mesh the problem from scratch therefore the Makefile contains instructions on how to mesh the problem. Let's take a look at the example:
+* Makefile: A Makefile is a way of grouping together commands that do a particular thing. The test harness needs to know how to mesh the problem from scratch therefore the Makefile contains instructions on how to mesh the problem. 
+
+Let's take a look at the example:
+
+````
  [FLUIDITY_PATH]$ cat tests/cdisk_2d_dg/Makefile 
  input: clean
  	gmsh -2 -o cdisk.msh src/cdisk.geo 
@@ -49,6 +55,7 @@ Let's take each of these in turn:
  
  clean:
  	rm -f  *.ele *.edge *.node *.poly *.vtu *.s *.d.1 *.stat *.msh
+````
 
 This defines an ''input'' 'target' that runs gmsh to create a mesh from src/cdisk.geo and output it as cdisk.msh and then runs gmsh2triangle to make the triangle mesh (in 2d: cdisk.node, cdisk.ele and cdisk.edge) that is specified in the cdisk.flml. It also defines a ''clean'' target that removes all output from a previous run. The fact that ''clean'' is also behind the colon of ''input'' means that ''clean'' always gets run before 'making the input'. You can try it out by running 'make input' on the command line.
 
