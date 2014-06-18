@@ -4,6 +4,17 @@ Fluidity has very limited mesh generation capabilities, and in this context mesh
 
 # Mesh File Formats
 
+* [[Gmsh|http://geuz.org/gmsh/]]'s msh format, both binary and ASCII (limitations?)
+* [[Triangle|http://www.cs.cmu.edu/~quake/triangle.html]]'s file format
+
+All surfaces on which boundary conditions are applied should have appropriate boundary IDs, and if multiple regions are used then mesh regions should be assigned appropriate region IDs. See respective mesh generator pages for instructions on how to do this.
+
+Meshes can be generated using any program that outputs triangle meshes, or outputs mesh formats that can be converted to triangle. In particular, there are conversion programs for:
+
+* Gmsh to triangle : Use `gmsh2triangle` in tools
+* GiD - gid2triangle, part of fltools
+* [[GEM | Gem2triangle ]] - gem2triangle, part of fltools in the legacy branch
+
 # Meshes for geophysical simulations
 
 * Only surface mesh is required
@@ -14,3 +25,7 @@ Fluidity has very limited mesh generation capabilities, and in this context mesh
 * [[Gmsh|http://geuz.org/gmsh/]] : brief description
 * Cubit : Brief description
 * Qgis meshing plugins : brief description
+
+# Mesh Decomposition
+
+If you want to run a simulation in parallel you must partition your mesh. [[Running Fluidity in parallel]] includes instructions on how to do this.
