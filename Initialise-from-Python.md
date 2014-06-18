@@ -1,6 +1,6 @@
 Here is a screenshot showing how to set a field from a python function.  This is a prescribed field, but the same technique can be used to set the initial condition for a prognostic field.  The python option must be selected instead of constant or from file.
 
-![Diamond example](http://fluidityproject.github.io/images/InitialiseFromPython.jpg)
+![Diamond example](http://fluidityproject.github.io/images/InitialiseFromPython.png)
 
 Here is the python function again.  The function must be a function of X (the location on the mesh) and t (the current time). X[0] gives the x-coordinate for the current position, with X[1] and X[2] giving y and z.  
 
