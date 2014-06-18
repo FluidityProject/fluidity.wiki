@@ -96,12 +96,9 @@ ever need to understand or change.
    </problem_definition>
 ````
 
-_(Note that you must use  ````&amp;gt;````, ````&amp;lt;```` and ````&amp;amp;```` instead of the <tt>&gt;</tt>, <tt>&lt;</tt> and <tt>&amp;</tt> characters!</i> You must use these since <tt>&gt;</tt>, <tt>&lt;</tt> and <tt>&amp;</tt> are special characters in XML.)
+_(Note that you must use  ````&gt;````, ````&lt;```` and ````&amp;```` instead of the ````>````, ````<```` and ````&```` characters!_ You must use these since ````>````, ````<```` and ````&```` are special characters in XML.)
 
-The above section tells the test harness
-what the name of the problem is (Concentration Disk), who the owner is, how long it takes to run,
-how many processors it uses, and the command line to execute. Let's take them
-in turn:
+The above section tells the test harness what the name of the problem is (Concentration Disk), who the owner is, how long it takes to run, how many processors it uses, and the command line to execute. Let's take them in turn:
 
 * The name: used for printing out the results of the test case. There are no particular requirements for it.
 * The owner: username of the person who wrote and will maintain the test
@@ -109,14 +106,13 @@ in turn:
 * The length: can be one of "short", "medium", "long" and "special". This is used in the buildbot to decide how and when to run your problem automatically. Note that "long" tests require that a script called 'genpbs' is called. This means you cannot run them on your local system. Change to "special" to run locally, remembering to change back to "long" before committing.
 
 Short test cases (less than 30 seconds) are run everywhere (32- and 64-bit, intel and gcc compilers) for every commit. Medium test cases (30 seconds - 20 minutes) are run on beefier machines (the 64-bit ones). Long ones (more than 20 minutes) will be run continuously and you will also need to read [[#Notes on long test cases]]. (Times are runtime with debugging enabled.) Special test cases are never automatically invoked (this is useful for test cases that you know currently fail, etc.).
+
 * The number of processors: here this is a simple serial job, so the number of processors (nprocs) is 1. For all short or medium tests this should be 1. For long test, this should be the number of processors to use.
 * The command line: what command to execute to run your problem. (Previous to this the test harness has made the input files as described in the Makefile). The test harness executes this command and waits for it to finish before moving on. You can '''cheat''' buildbot into running a parallel test as a short or medium test by adding 'mpiexec -n 2' to the command line. For long tests this is not necessary as the correct mpiexec is added automatically.
 
-The next section defines variables that you want to look at.
-Each variable has a name. Here we want to check the maximum concentration
-of tracer left after it's been diffused to check it's diffusing correctly.
-This is the part of the XML file that describes how to find that:
+The next section defines variables that you want to look at. Each variable has a name. Here we want to check the maximum concentration of tracer left after it's been diffused to check it's diffusing correctly. This is the part of the XML file that describes how to find that:
 
+````
     <variables>
       <variable name="conservation" language="python">
   from fluidity_tools import stat_parser
@@ -124,58 +120,62 @@ This is the part of the XML file that describes how to find that:
   conservation=s["Water"]["Tracer"]["integral"][-1]
       </variable>
     </variables>
+````
 
-This snippet of code tells the test harness how to get the "conservation" variable.
-The first line of code imports the stat_parser that is very useful
-for writing test cases. It's used in the second line to read all information contained in the .stat file into a variable s. The third line means take the last, denoted by [-1], (of all time steps) of the "integral" of the field "Tracer" of the material_phase "Water" and assign that value to variable conservation.
+This snippet of code tells the test harness how to get the "conservation" variable. The first line of code imports the stat_parser that is very useful for writing test cases. It's used in the second line to read all information contained in the .stat file into a variable s. The third line means take the last, denoted by [-1], (of all time steps) of the "integral" of the field "Tracer" of the material_phase "Water" and assign that value to variable conservation.
 
-You can have many variables, just make a separate <variable>..</variable> block for each one.
+You can have many variables, just make a separate ````<variable>..</variable>```` block for each one.
 
-Now that we have the variables we want to check, we need to check that they
-have suitable values. This is the function of the next snippet from tests/cdisk_2d_dg/cdisk_2d_dg.xml:
+Now that we have the variables we want to check, we need to check that they have suitable values. This is the function of the next snippet from tests/cdisk_2d_dg/cdisk_2d_dg.xml:
+
+````
     <pass_tests>
       <test name="Tracer is conserved." language="python">
   assert abs(conservation-0.195925) &amp;lt; 1e-4
       </test>
     </pass_tests>
+````
 
-This defines a test, called "Tracer is conserved", that checks
-that the integral of the concentration is close enough to 0.195925. The test
-passes if no assertion is raised, and it fails if the assertion is not true.
+This defines a test, called "Tracer is conserved", that checks that the integral of the concentration is close enough to 0.195925. The test passes if no assertion is raised, and it fails if the assertion is not true.
 
+````
   <warn_tests>
   </warn_tests>
  </testproblem>
+````
 
-Finally we finish up. This problem has no tests that issue warnings, so
-<warn_tests></warn_tests> is empty.
+Finally we finish up. This problem has no tests that issue warnings, so ````<warn_tests></warn_tests>```` is empty.
 
-Again, note that if you use &gt; or &lt; in your tests, you have
-to replace them with &amp;gt; or &amp;lt; respectively,
-because &gt; and &lt; are part of the XML syntax.
+Again, note that if you use ````>```` or ````<```` in your tests, you have to replace them with ````&gt;```` or ````&lt;```` respectively, because ````>```` or ````<```` are part of the XML syntax.
 
-= How to run your test case =
+## How to run your test case
 
-Now that you have the Makefile (specifying how to mesh your problem) and your
-.xml file (specifying what to run and what to check) written, run your test case with:
+Now that you have the Makefile (specifying how to mesh your problem) and your .xml file (specifying what to run and what to check) written, run your test case with:
 
+````
  [FLUIDITY_PATH]$ tools/testharness.py -f TESTCASE.xml
+````
 
-This will make the input, run the command line, fetch the variables and check
-they meet all the conditions you specify.
+This will make the input, run the command line, fetch the variables and check they meet all the conditions you specify.
 
-If you have already run the test case and so have dump files etc available, but want to play with
-what is checked in the xml file, you can run the tests without having to run the
-simulation with Fluidity all over again. To do this type:
+If you have already run the test case and so have dump files etc available, but want to play with what is checked in the xml file, you can run the tests without having to run the simulation with Fluidity all over again. To do this type:
 
+````
  [FLUIDITY_PATH]$ tools/testharness.py -f TESTCASE.xml --just-test
+````
 
-= Notes on long test cases =
-* Long test cases have a separate svn repository: svn+ssh://amcg.ese.ic.ac.uk/svn/fluidity/longtests
+## Notes on long test cases
+
+* Long test cases have a separate git repository: https://github.com/FluidityProject/longtests
+
 If you wish to use the test harness then this needs to be checked out to a directory called longtests i.e.:
-  bzr co lp:~fluidity-core/fluidity/longtests longtests
-The running of the test harness is otherwise the same.
-* Long test cases are NOT scheduled automatically. After committing a long test case, contact the buildbot administrator to have it scheduled.
-* Long test cases must have mpiexec before any executables in <command_line>. This is to make it play nice with PBS.
 
-[[Category:Developing_Fluidity|Writing_test_cases]]
+````
+  bzr co lp:~fluidity-core/fluidity/longtests longtests
+````
+
+The running of the test harness is otherwise the same.
+
+* Long test cases are NOT scheduled automatically. After committing a long test case, contact the buildbot administrator to have it scheduled.
+
+* Long test cases must have mpiexec before any executables in <command_line>. This is to make it play nice with PBS.
