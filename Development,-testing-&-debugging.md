@@ -7,3 +7,4 @@ This section of the wiki focuses on Fluidity development. Although the content i
 * [[Procedure interfaces]]
 * [[Source Form]]
 * [[Adding new diagnostic fields]]
+* [[Automatically Generated Documentation]]
