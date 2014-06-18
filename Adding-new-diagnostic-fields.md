@@ -127,7 +127,7 @@ or:
   source => [scalar, vector or tensor]_source_field(states, state_index, [diagnostic field to be calculated])
 ````
 
-The scalar_field_field interface takes an optional "allocated" output argument for component_source_field support (see [[Local:Adding_New_Diagnostic_Fields#Dependencies | Dependencies]] above). If this argument is returned as .true., it indicates that the scalar source field is a vector field component, and the returned pointer has been allocated. In this case, the pointer "source" must be explicitly deallocated after use:
+The scalar_field_field interface takes an optional "allocated" output argument for component_source_field support (see Dependencies above). If this argument is returned as .true., it indicates that the scalar source field is a vector field component, and the returned pointer has been allocated. In this case, the pointer "source" must be explicitly deallocated after use:
 
 ````
   logical :: allocated
