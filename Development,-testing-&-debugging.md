@@ -12,3 +12,4 @@ This section of the wiki focuses on Fluidity development. Although the content i
 * [[Automatically Generated Documentation]]
 * [[Generating Backtrace]]
 * [[Oprofile]]
+* [[Diagnostic Output]]
