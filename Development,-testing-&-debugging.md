@@ -4,6 +4,7 @@ This section of the wiki focuses on Fluidity development. Although the content i
 * [[Exiting due to error: FLAbort vs FLExit]]
 * [[Fortran Modules]]
 * [[Writing up a Fluidity example]]
+* [[Writing test cases]]
 * [[Procedure interfaces]]
 * [[Source Form]]
 * [[Adding new diagnostic fields]]
