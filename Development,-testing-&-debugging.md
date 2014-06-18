@@ -9,3 +9,4 @@ This section of the wiki focuses on Fluidity development. Although the content i
 * [[Adding new diagnostic fields]]
 * [[Automatically Generated Documentation]]
 * [[Generating Backtrace]]
+* [[Oprofile]]
