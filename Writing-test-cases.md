@@ -57,28 +57,35 @@ Let's take a look at the example:
  	rm -f  *.ele *.edge *.node *.poly *.vtu *.s *.d.1 *.stat *.msh
 ````
 
-This defines an ''input'' 'target' that runs gmsh to create a mesh from src/cdisk.geo and output it as cdisk.msh and then runs gmsh2triangle to make the triangle mesh (in 2d: cdisk.node, cdisk.ele and cdisk.edge) that is specified in the cdisk.flml. It also defines a ''clean'' target that removes all output from a previous run. The fact that ''clean'' is also behind the colon of ''input'' means that ''clean'' always gets run before 'making the input'. You can try it out by running 'make input' on the command line.
+This defines an **input** 'target' that runs gmsh to create a mesh from src/cdisk.geo and output it as cdisk.msh and then runs gmsh2triangle to make the triangle mesh (in 2d: cdisk.node, cdisk.ele and cdisk.edge) that is specified in the cdisk.flml. It also defines a **clean** target that removes all output from a previous run. The fact that **clean** is also behind the colon of **input** means that **clean** always gets run before 'making the input'. You can try it out by running 'make input' on the command line.
 
 * cdisk_2d_dg.xml, this tells the testharness how to run your problem and how to perform the tests. It is described in the section below. It has to have the same name as the test directory!
 
-= The XML file =
+## The XML file
 
 In order to run your problem, the test harness has to know a few things:
+
 * Exactly how to run your problem  -- is it serial or parallel? If parallel, how many processors? What command line do you use? Are there any other special options?
 * What do you want to test? What variables do you want to look at? What about them do you want to check? What consists of a pass and what consists of a failure?
 
 Test case XML files can be created and edited using a text editor or the [[Local:Diamond | Diamond]] GUI:
 
+````
   diamond -s [FLUIDITY_PATH]/schemas/test_options.rng [XML_FILE]
+````
 
 The XML file (in this case, cdisk_2d_dg.xml) contains the following information, dissected  section-by-section to see how it works, (don't let the syntax throw you: it's very easy):
+
+````
  [FLUIDITY_PATH]$ cat tests/cdisk_2d_dg/cdisk_2d_dg.xml
  <?xml version="1.0" encoding="UTF-8" ?>
  <!DOCTYPE testproblem SYSTEM "regressiontest.dtd">
+````
 
 The first two funny-looking lines are a necessary evil that you don't
 ever need to understand or change.
 
+````
  <testproblem>
    <name>Concentration Disk</name>
    <owner userid="dham"/>
@@ -87,8 +94,9 @@ ever need to understand or change.
      <command_line>fluidity cdisk.flml </command_line>
      <!-- Trivial 2D test case of uniform flow through a square. -->
    </problem_definition>
+````
 
-<i>(Note that you must use  <tt>&amp;gt;</tt>, <tt>&amp;lt;</tt> and <tt>&amp;amp;</tt> instead of the <tt>&gt;</tt>, <tt>&lt;</tt> and <tt>&amp;</tt> characters!</i> You must use these since <tt>&gt;</tt>, <tt>&lt;</tt> and <tt>&amp;</tt> are special characters in XML.)
+_(Note that you must use  ````&amp;gt;````, ````&amp;lt;```` and ````&amp;amp;```` instead of the <tt>&gt;</tt>, <tt>&lt;</tt> and <tt>&amp;</tt> characters!</i> You must use these since <tt>&gt;</tt>, <tt>&lt;</tt> and <tt>&amp;</tt> are special characters in XML.)
 
 The above section tells the test harness
 what the name of the problem is (Concentration Disk), who the owner is, how long it takes to run,
