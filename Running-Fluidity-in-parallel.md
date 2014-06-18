@@ -3,18 +3,7 @@ Fluidity is parallelized using MPI and standard domain decomposition techniques.
 New Options Parallel
 ====================
 
-Generating a Mesh
------------------
-
-Meshes can be generated using any program that outputs triangle meshes, or outputs mesh formats that can be converted to triangle. In particular, there are conversion programs for:
-
-* [[Gmsh | mesh_generation_with_gmsh]] - gmsh2triangle in tools
-* GiD - gid2triangle, part of fltools
-* [[GEM | Gem2triangle ]] - gem2triangle, part of fltools in the legacy branch
-
-All surfaces on which boundary conditions are applied should have appropriate boundary IDs, and if multiple regions are used then mesh regions should be assigned appropriate region IDs. See respective mesh generator pages for instructions on how to do this.
-
-Making Fluidity
+Making Fluidity tools
 ---------------
 
 To be able to use fldecomp, run the following inside your fluidity folder:
