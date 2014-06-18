@@ -34,7 +34,7 @@ The ewrite macro depends on declarations made in the debug module. It is therefo
  use fldebug
 ````
 
-in the top of any scoping unit using the macro. See [[Local:Modules| modules]] for more information on using modules. It is also necessary to place the declaration:
+in the top of any scoping unit using the macro. See [[Fortran modules]] for more information on using modules. It is also necessary to place the declaration:
 
 ````
  #include "fdebug.h"
