@@ -54,7 +54,7 @@ Make the PDF as usual. It may need a few runs to get rid of warnings.
 
 * The size of the movie in the slide doesn't appear to be controllable. 
 * The PDF is very large and will not work well on slower computer
-* This requires Adobe Reader X with 9.0 < X <= 9.4-1 otherwise it just will not work (I have tested up to 9.5-1). This [link|http://www.abarry.org/likelytobeforgotten/] provided a good guide. The instructions are repreated here incase it ready is forgotten!
+* This requires Adobe Reader X with 9.0 < X <= 9.4-1 otherwise it just will not work (I have tested up to 9.5-1). The page at http://www.abarry.org/likelytobeforgotten/ provided a good guide. The instructions are repreated here incase it ready is forgotten!
 
 1. Uninstall acroread using apt-get (which isn’t likely to be the right version)
 
