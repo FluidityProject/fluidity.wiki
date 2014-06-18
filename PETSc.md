@@ -49,83 +49,69 @@ Algebraic multigrid is a solver technique that can be applied as a preconditione
 * BoomerAMG, part of the [http://www.llnl.gov/CASC/linear_solvers/ HYPRE] package (-''matrixtype''_pc_type hypre, -pc_hypre_type boomeramg)
 Algebraic multigrid methods are the best choice for large systems (because of their better scaling properties), and ill-conditioned systems, such as those in large aspect ratio problems, or more generally problems in which there is a large variety in length scales. An algebraic multigrid method targeted specifically at large-scale, large aspect ratio ocean problems is developed for the ICOM model (ask [[Stephan Kramer]]). It can be switched on with -''matrixtype''_pc_type mg (until I find a more original name for it). Note that it is best to use BoomerAMG with gmres because the AMG preconditioner by default is not symmetric.
 
-==Analysing solver problems using petsc_readnsolve==
+### Analysing solver problems using petsc_readnsolve
+
 Whenever in fluidity a linear solve hasn't completed succesfully it dumps out the equation in a file called ''matrixdump''. This file can be used to analyse the behaviour of this solve without having to rerun the model. For this purpose  one can use petsc_readnsolve, one of the programs that are made by ''make fltools''. It reads in the ''matrixdump'' and tries to solve it with the solver options specified in the .flml file. 
 
 It is always a good idea to first reproduce the failing solve with the same options as it happened in fluidity. After that one can try to change the solver options in the .flml to see if that fixes the problem. The options under .../solver/diagnostics are particularly useful to diagnose the problem.
 
-===Invocation===
+#### Invocation
 
+````
   <fluidity_source_path>/bin/petsc_readnsolve FILENAME FIELDNAME [OPTIONS]
+````
 
 where FILENAME is the .flml filename, FIELDNAME is the name of the field for which the solve was failing (this will be used to look up its solver options in the .flml). If you are using code is based on one of the other available schemas, you can still use petsc_readnsolve by specifying -prns_flml FILENAME and -prns_field FIELDNAME where FILENAME is the name of your options file (e.g. file.swml) and FIELDNAME is as described above.
 
 Further OPTIONS that may be provided:
-{|
-|  -l
-|  Write the information that is normally printed in the terminal to a log file called petsc_readnsolve.log-0, similar to the -l option of fluidity. This is particularly useful for parallel runs as the output gets split per process.
-|-
-|  -prns_verbosity ''N''
-|  Determines the amount of information that is print to the terminal. By default  petsc_readnsolve uses the maximum verbosity (equivalent to -v3 in fluidity), this can be lowered with this option.
-|-
-| width=300pt |  -prns_filename ''file''
-| reads from the specified ''file'' instead of ''matrixdump''.
-|-
-|  -prns_zero_init_guess
-|  No initial guess is read from ''matrixdump'' instead the initial guess is zeroed.
-|-
-|  -prns_write_solution ''file''
-|   Writes solution vector to specified file so that it can be used for comparison in next runs of petsc_readnsolve (provided we are sufficiently confident in the accuracy of the obtained solution).
-|-
-|  -prns_read_solution  ''file''
-|  Reads solution vector from the specified file, so that exact errors can be calculated(*).
-|-
-|  -prns_scipy
-|  Writes out several files that can be read in scipy. This is a simple way of inspecting the actual values of the matrix, as these files are all in ascii format.
-|-
-|  -prns_random_rhs
-|  Instead of the rhs in the ''matrixdump'', use a random rhs vector.
-|}
+
+| -l |  Write the information that is normally printed in the terminal to a log file called petsc_readnsolve.log-0, similar to the -l option of fluidity. This is particularly useful for parallel runs as the output gets split per process. |
+| -prns_verbosity ''N'' |  Determines the amount of information that is print to the terminal. By default  petsc_readnsolve uses the maximum verbosity (equivalent to -v3 in fluidity), this can be lowered with this option. |
+| -prns_filename ''file'' | reads from the specified ''file'' instead of ''matrixdump''. |
+| -prns_zero_init_guess |  No initial guess is read from ''matrixdump'' instead the initial guess is zeroed. |
+| -prns_write_solution ''file'' | Writes solution vector to specified file so that it can be used for comparison in next runs of petsc_readnsolve (provided we are sufficiently confident in the accuracy of the obtained solution). |
+| -prns_read_solution  ''file'' |  Reads solution vector from the specified file, so that exact errors can be calculated(*). |
+| -prns_scipy | Writes out several files that can be read in scipy. This is a simple way of inspecting the actual values of the matrix, as these files are all in ascii format. |
+| -prns_random_rhs | Instead of the rhs in the ''matrixdump'', use a random rhs vector. |
 
 Additionally all options that are available from the PETSc library may be added to the command line. Options specified in the .flml always take precedence however. Some PETSc options that may be useful:
-{|
-|-
-|  -ksp_view
-| Information on all the solver settings.
-|-
-|  -mat_view_info
-| Information on matrix size
-|-
-|  -mat_view_draw
-| Draw the matrix nonzero structure
-|-
-|  -help
-| Gives an overview of all PETSc options that can be given for the selected solver/preconditioner combination.
-|}
 
-[[Image:petsc_readnsolve.png|example usage of petsc_readnsolve with -ksp_monitor_draw]]
+| -ksp_view | Information on all the solver settings. |
+| -mat_view_info | Information on matrix size |
+| -mat_view_draw | Draw the matrix nonzero structure |
+| -help | Gives an overview of all PETSc options that can be given for the selected solver/preconditioner combination. |
+
+![PETSc readnsolve](http://fluidityproject.github.io/images/Petsc_readnsolve.png)
 
 (*) For small matrices a good approximation of the exact solution can be found using a direct method: select iterative_method "preonly" and preconditioner "lu" in the .flml. Note however that for ill-conditioned matrices direct methods are very sensitive to round off errors.
 
-===Parallel===
+### Parallel
+
 When a solve fails in a parallel run, a single ''matrixdump'' file is written that represent the entire, global matrix equation that failed. Therefore one can run petsc_readnsolve ''in serial'' on this ''matrixdump''. Note however that typical parallel runs are very big and can easily be too big to run in serial. Moreover the behaviour of a solver in parallel is often different than in serial, so to reproduce the problem it's better to run petsc_readnsolve in parallel as well. This is done as usual by prepending "mpirun -np N" on the command line (where N is the number of processes).
 
 petsc_readnsolve in parallel always needs to have the mesh files of the '''same mesh''' as the one used by fluidity during the failing solve. That means for adaptive runs, one needs to have a checkpoint at the point of the failing solve (for instance by selecting /io/checkpointing/checkpoint_at_end), and use the checkpoint flml for petsc_readnsolve. This is because petsc_readnsolve needs to use the same domain decomposition as used by fluidity. Running petsc_readnsolve on the same global mesh, but (re)decomposed differently than in the fluidity run will generally lead to a very bad solver performance.
 
 In most cases the mesh files are not needed for serial runs of petsc_readnsolve, even if the fluidity run was parallel. With some solver settings however, at the moment precondtioner "mg" with vertical_lumping, the solver itself uses the geometric mesh information. In this case petsc_readnsolve needs the mesh files in serial as well and one cannot run petsc_readnsolve in serial after a parallel fluidity run (not even with the original serial mesh before fldecomp).
 
-== Analysing and troubleshooting ==
+## Analysing and troubleshooting 
+
 By setting the [[Local:Diagnostic_Output|output level]] to at least 2, each solve call prints out the performed number of iterations and the reason why it returned from the solver,  i.e. whether it converged or produced an error. So by running fluidity
 
+````
   fluidity -v2 ${PROJECT} > out
+````
 
 you can see the subsequent number of iterations in the different solves with:
 
+````
   grep iterations out
+````
 
 and the 'reason of convergence' with:
 
+````
   grep reason out
+````
 
 A negative number means the solve has not converged. See [http://www-unix.mcs.anl.gov/petsc/petsc-2/snapshots/petsc-current/docs/manualpages/KSP/KSPConvergedReason.html KSPConvergedReason] for its specific meaning. Negative numbers nearly always mean there is something wrong with your model. After all the basic flow equations of the system are no longer accurately solved! There is one exception:
 * During spin up time of the model, the mismatch between initial and boundary conditions may result in a very hard to solve system of equations. In this case you may get away with not accurately solving the equations while the system is adjusting. Bear in mind however that the results in this period should still be considered wrong and your run is only to produce more 'physical' initial conditions for the rest of your run (maybe after a restart), in which no further non-convergences should occur.
@@ -137,6 +123,7 @@ This usually means that PETSc has given some other error. Check the log output f
 
 An example of a failed PETSc solve returning with 'reason of convergence: 0' (in this case because the non-existent preconditioner 'foo' has been selected):
 
+````
  Going into petsc_(block_)solve_csr.
  Solving matrix type: solmom_
  Number of rows ==           18
@@ -186,4 +173,4 @@ An example of a failed PETSc solve returning with 'reason of convergence: 0' (in
  solmom_ PETSc reason of convergence: 3
  solmom_ PETSc n/o iterations: 0
  Out of petsc_(block_)solve_csr.
-
+````
