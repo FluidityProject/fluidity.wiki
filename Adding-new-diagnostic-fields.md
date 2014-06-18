@@ -2,8 +2,7 @@
 
 The name of each field for each material_phase  in the options tree must be unique. Hence there can only be one field named "Gradient" in a single material_phase. The concept of a diagnostic algorithm is designed to solve this issue - multiple fields, each with their own name, can share the same algorithm. This, for example, allows the gradient of multiple fields to be calculated for a single material_phase.
 
-
-[[Image:DiagnosticAlgorithms.png|600px|center|Configuring a diagnostic field using a generic diagnostic algorithm]]
+![Diamond example](https://fluidityproject.github.io/images/DiagnosticAlgorithms.png)
 
 ## Adding new diagnostic algorithms
 
