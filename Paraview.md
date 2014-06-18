@@ -1,12 +1,12 @@
-[http://www.paraview.org/HTML/Index.html Paraview] is an open-source, multi-platform
+[Paraview](http://www.paraview.org/HTML/Index.html) is an open-source, multi-platform
 parallel visualization application, which makes use of scalable architecture to reproduce large scale
 simulations.
 
-=Starting off with Paraview=
+## Starting off with Paraview
 
-==Obtaining Paraview==
+### Obtaining Paraview
 
-===Ubuntu===
+#### Ubuntu
 
 Paraview is available through the Ubuntu package system and can be installed by typing:
 
