@@ -4,6 +4,10 @@ Here we outline the steps necessary to run fluidity in parallel on your work-sta
 
 You have to use fltools, please look at [[fluidity tools]] if you have not already built and/or installed them.
 
+*Reviewer's notes:*
+* Expand, also have the first timer in mind
+* Update the whole page, some material appears to be obsolete.
+
 New Options Parallel
 ====================
 
