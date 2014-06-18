@@ -6,7 +6,12 @@ The finite element technique, extensively used in some branches of engineering, 
 
 In this simulation stratified flow over idealised (Gaussian) topography is studied and the generation of lee waves is shown below.
 
+* Density in a vertical plane
 ![Lee waves 1](http://fluidityproject.github.io/images/Lee1.jpg)
+
+* Vertical velocity in a vertical plane
 ![Lee waves 2](http://fluidityproject.github.io/images/Lee1.jpg)
+
+* Vertical velocity in a horizontal plane
 ![Lee waves 3](http://fluidityproject.github.io/images/Lee1.jpg)
 
