@@ -7,3 +7,4 @@ This section contains information on how to set the Fluidity options and run the
 * [[Generating parameter sweeps]]
 * [[Initialise from File]]
 * [[Signal handling]]
+* [[Fluidity options and diamond]]
