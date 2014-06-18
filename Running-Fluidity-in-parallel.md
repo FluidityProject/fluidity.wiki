@@ -1,23 +1,20 @@
 Fluidity is parallelized using MPI and standard domain decomposition techniques.
 
+Here we outline the steps necessary to run fluidity in parallel on your work-station.
+
+You have to use fltools, please look at [[fluidity tools]] if you have not already built and/or installed them.
+
 New Options Parallel
 ====================
-
-Making Fluidity tools
----------------
-
-To be able to use fldecomp, run the following inside your fluidity folder:
-
-`make fltools`
-
-The fldecomp binary will then be created in the bin/ directory.
 
 Decomposing the Mesh
 --------------------
 
-To decompose the triangle mesh, run:
+To decompose the triangle mesh you must use `fldecomp` or `flredecomp`:
 
-`fldecomp -m triangle -n [PARTS] [BASENAME]`
+```
+fldecomp -m triangle -n [PARTS] [BASENAME]
+```
 
 where BASENAME is the triangle mesh base name (excluding extensions). "-m triangle" instruct fldecomp to perform a triangle-to-triangle decomposition. This will create PARTS partition triangle meshes together with PARTS .halo files.
 
