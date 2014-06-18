@@ -1,6 +1,6 @@
 WARNING: This is a new page and currently untested! Use at your own risk.
 
-## Recipes for compiling Fluidity on Mac OS X/Darwin
+## Compiling Fluidity on Mac OS X/Darwin
 
 Darwin, the underlying POSIX-compilant base of the Mac operating system is itself built round BSD, which makes it possible (though not trivial) to build and run the fluidity binary on a mac. Unfortunately the default apple compilers that Macs ship with aren't supported by fluidity and aren't sufficiently modern to compile the the fluidity source code and supporting software. As such, it is necessary to install elements of the GNU toolchain onto the machine to build fluidity successfully. Multiple package managers exist which make this task much easier. Two of the more popular package managers are MacPorts and Fink
 
