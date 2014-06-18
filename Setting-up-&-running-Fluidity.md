@@ -6,3 +6,4 @@ This section contains information on how to set the Fluidity options and run the
 * [[Parallel periodic extruded adaptivity ]]
 * [[Generating parameter sweeps]]
 * [[Initialise from File]]
+* [[Signal handling]]
