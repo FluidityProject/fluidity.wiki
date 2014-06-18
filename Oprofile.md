@@ -1,4 +1,4 @@
-==Introduction==
+## Introduction
 
 Oprofile is a sampling-based profiler for Linux. 
 
@@ -7,63 +7,89 @@ To understand what that means, contrast its architecture with gprof. When gprof 
 By contrast, oprofile does not depend on any compiler instrumentation whatsoever. No special compiler directives are necessary to use it. Oprofile loads a special kernel module into the memory of your kernel, and samples the system-wide activity for particular events at a user-specified sampling rate. Examples of particular events might be CPU time, cache misses, or branch mispredictions.
 
 The advantages of oprofile over gprof are the following: 
+
 * Oprofile can profile information other than CPU time.
 * Oprofile can deliver information specific to each line of code or assembly instruction; the information from gprof is given at the subroutine level.
 * Oprofile can tell you how much time your program is spending in libraries, even if those libraries are not compiled with profiling or debugging flags.
 
 The main disadvantages are that its use is more complicated, that it requires root access, and it is a little buggy.
 
-==Installing==
+## Installing
 
 Install the oprofile package with the usual
- sudo apt-get install oprofile
+
+````
+ sudo apt-get install profile
+````
 
 It then needs intialising with
 
+````
  sudo opcontrol --init
+````
 
-==Using oprofile==
+## Using oprofile
 
 Suppose we wish to profile where the CPU spends its time in a subroutine.
 
 First, find the event you wish to profile with:
+
+````
  ophelp
+````
 
 Ophelp lists all the events available on your CPU. On my CPU, the name for the relevant event is GLOBAL_POWER_EVENTS. On your CPU, it might also be called CPU_CLK_UNHALTED.
 
 Now, we need to configure the oprofile daemon to tell it what it is we want to profile.
+
+````
  sudo opcontrol --no-vmlinux
  sudo opcontrol --event=GLOBAL_POWER_EVENTS:1000000
+````
 
 The --no-vmlinux refers to oprofile's ability to profile the running Linux kernel, which is irrelevant to us. The 1000000 after GLOBAL_POWER_EVENTS is the sample period (smaller is more often) at which the oprofile kernel module will wake up and see what is going on. If the rate is set too low (a large numeric value), the sampling will be inaccurate; if it is set too high (a small numeric value), your machine will freeze as it spends all its time profiling itself. The oprofile docs are plastered with warnings about not setting this too high, for you can easily freeze your machine by setting this value incorrectly. Start with a large number, and work your way down if you find your results are insufficiently accurate.
 
 Confirm that oprofile has liked your inputs with
+
+````
  sudo opcontrol --status
+````
 
 Now, here comes the action part:
+
+````
  sudo opcontrol --start; sudo opcontrol --reset; sudo opcontrol --status; run_program ;
  sudo opcontrol --shutdown
+````
+
 where run_program is whatever program is to be profiled. The --reset argument causes the daemon to lose whatever information it had stored; this is so that previous results do not pollute your current profile. The --start and --shutdown are self-explanatory.
 
-=== Flat profile ===
+### Flat profile
 
 If your program is not compiled with debugging symbols, then line information is not present in the binary and the most oprofile can give you is subroutine-level information. Try
+
+````
  opreport -l /path/to/binary
+````
 
 This produces output like the following (shamelessly copied from the oprofile manual):
+
+````
  Counted GLOBAL_POWER_EVENTS events (clocks processor is not halted) with a unit mask of 0x00 (No unit mask) count 23150
  vma      samples  %           image name               symbol name
  0804be10 14971    28.1993     oprofiled                odb_insert
  0804afdc 7144     13.4564     oprofiled                pop_buffer_value
  c01daea0 6113     11.5144     vmlinux                  __copy_to_user_ll
+````
 
 Ignoring the specific details, it lists the subroutines in order of how many samples are associated with each.
 
-=== Annotated source ===
+### Annotated source
 
 The real power of oprofile comes when it is able to associate the samples with lines of source code. To do this, the binary must be compiled with debugging symbols. Use
  opannotate --source --output-dir=annotated /path/to/binary
 This will generate a directory called 'annotated' which will contain all the source code which oprofile can identify. If you compiled your binary in /home/pfarrell/source/program, then the annotated source will be located in annotated/home/pfarrell/source/program. The source code will look something like
+
  ...
                :static uint64_t pop_buffer_value(struct transient * trans)
  11510  1.9661 :{ /* pop_buffer_value total:  89901 15.3566 */
