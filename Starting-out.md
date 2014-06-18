@@ -64,34 +64,47 @@ You also need to set solvers.  More information on this is available in the manu
 More information on the options is available in the manual Chapter "Configuring Fluidity".  Also see the sections on particular problem types at the end of this chapter.
 
 There is more information on the finite element method and fluidity in the femtools manual:
+
+````
  <<fluidity_source_path>>/femtools/doc/femtools_manual.pdf
+````
 
-==Generating a mesh==
 
-To generate a mesh you can use [[Local:Gmsh_tutorial | gmsh]] which was installed as a dependency of the Fluidity package.
+## Generating a mesh
+
+To generate a mesh you can use gmsh which was installed as a dependency of the Fluidity package.
 
 The mesh that you generate is read into Fluidity under geometry as detailed above.  You will have five files with different file extensions. Just give the name of the mesh without the file extensions.
 
 if you already have a .geo file (foo.geo say), eg from a test, you can make the other files you need by typing
+
+````
  gmsh -2 foo.geo
+````
+
 in 2d, or
+
+````
  gmsh -3 foo.geo
+````
+
 in 3d.
 
-==Running fluidity==
+## Running fluidity
 
 To run fluidity, type
- <<fluidity_source_path>>/bin/fluidity foo.flml 
-Alternatively, you can also use the options -v3, -v2 or -v for different levels of verbosity.  You can use -l to create a log file:
- <<fluidity_source_path>>/bin/fluidity foo.flml  -v3 -l
 
+````
+ <<fluidity_source_path>>/bin/fluidity foo.flml 
+````
+
+Alternatively, you can also use the options -v3, -v2 or -v for different levels of verbosity.  You can use -l to create a log file:
+
+````
+ <<fluidity_source_path>>/bin/fluidity foo.flml  -v3 -l
+````
 ==Visualising the output==
 
-Fluidity outputs vtu files at times determined by the dump period.  They contain values of all the fields at each node in the mesh.  These can be visualised in [[Local:Paraview | paraview]].  The data can also be processed using [[Local:Vtk_tools | vtktools]].  
+Fluidity outputs vtu files at times determined by the dump period.  They contain values of all the fields at each node in the mesh.  These can be visualised in paraview.  The data can also be processed using vtktools.  
 
-
-
-A stat file will also be created.  This contains information about all the fields at each timestep, normally the maximum, minimum, integral and L2 norm.  It can be processed using [[Local:Stat_File | statparser]] or [[Local:Monitor_a_run | statplot]].
-
-
-[[Category:Fluidity Cook Book| Starting Out]]
+A stat file will also be created.  This contains information about all the fields at each timestep, normally the maximum, minimum, integral and L2 norm.  It can be processed using stat parser or stat plot.
