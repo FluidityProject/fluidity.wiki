@@ -65,14 +65,14 @@ where FILENAME is the .flml filename, FIELDNAME is the name of the field for whi
 
 Further OPTIONS that may be provided:
 
-| -l |  Write the information that is normally printed in the terminal to a log file called petsc_readnsolve.log-0, similar to the -l option of fluidity. This is particularly useful for parallel runs as the output gets split per process. |
-| -prns_verbosity ''N'' |  Determines the amount of information that is print to the terminal. By default  petsc_readnsolve uses the maximum verbosity (equivalent to -v3 in fluidity), this can be lowered with this option. |
-| -prns_filename ''file'' | reads from the specified ''file'' instead of ''matrixdump''. |
-| -prns_zero_init_guess |  No initial guess is read from ''matrixdump'' instead the initial guess is zeroed. |
-| -prns_write_solution ''file'' | Writes solution vector to specified file so that it can be used for comparison in next runs of petsc_readnsolve (provided we are sufficiently confident in the accuracy of the obtained solution). |
-| -prns_read_solution  ''file'' |  Reads solution vector from the specified file, so that exact errors can be calculated(*). |
-| -prns_scipy | Writes out several files that can be read in scipy. This is a simple way of inspecting the actual values of the matrix, as these files are all in ascii format. |
-| -prns_random_rhs | Instead of the rhs in the ''matrixdump'', use a random rhs vector. |
+| -l                          |  Write the information that is normally printed in the terminal to a log file called petsc_readnsolve.log-0, similar to the -l option of fluidity. This is particularly useful for parallel runs as the output gets split per process. |
+| -prns_verbosity _N_         |  Determines the amount of information that is print to the terminal. By default  petsc_readnsolve uses the maximum verbosity (equivalent to -v3 in fluidity), this can be lowered with this option. |
+| -prns_filename _file_       | reads from the specified ''file'' instead of ''matrixdump''. |
+| -prns_zero_init_guess       |  No initial guess is read from ''matrixdump'' instead the initial guess is zeroed. |
+| -prns_write_solution _file_ | Writes solution vector to specified file so that it can be used for comparison in next runs of petsc_readnsolve (provided we are sufficiently confident in the accuracy of the obtained solution). |
+| -prns_read_solution  _file_ |  Reads solution vector from the specified file, so that exact errors can be calculated(*). |
+| -prns_scipy                 | Writes out several files that can be read in scipy. This is a simple way of inspecting the actual values of the matrix, as these files are all in ascii format. |
+| -prns_random_rhs            | Instead of the rhs in the ''matrixdump'', use a random rhs vector. |
 
 Additionally all options that are available from the PETSc library may be added to the command line. Options specified in the .flml always take precedence however. Some PETSc options that may be useful:
 
