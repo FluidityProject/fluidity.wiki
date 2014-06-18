@@ -8,7 +8,9 @@ This page documents the new system of options which is implemented for Fluidity.
 
 Diamond is executed using the following command:
 
+````
  [DIAMOND PATH]diamond [OPTIONS] ... [FILE]
+````
 
 Run "diamond -h" for full usage information.
 
@@ -18,7 +20,9 @@ Run "diamond -h" for full usage information.
 
 [http://psyco.sourceforge.net/ Psyco] is a Python module that increases the speed of Python code without the need for code modification. Diamond will make use of Psyco if it is available on your system. On Ubuntu systems Psyco can be installed using the command:
 
+````
  sudo apt-get install python-psyco
+````
 
 Alternatively, download and extract Psyco from the Psyco website, and add the Psyco directory to your PYTHONPATH environment variable.
 
@@ -28,11 +32,15 @@ Alternatively, download and extract Psyco from the Psyco website, and add the Ps
 
 The documentation widget supports the use of Pango text attribute markup language in element documentation ([http://library.gnome.org/devel/pango/unstable/PangoMarkupFormat.html see here for details]). In Relax NG compact notation this can used directly, e.g:
 
- ## This text is &lt;b&gt;bold&lt;/b&gt;
+````
+ ## This text is <b>bold</b>;
+````
 
 In Relax NG XML notation the Pango markup must be entered using XML entities in order to avoid confusion with the schema XML, e.g:
 
- <a:documentation>This text is &amp;lt;b&amp;gt;bold&amp;lt;/b&amp;gt;</a:documentation>
+````
+ <a:documentation>This text is &lt;b&gt;bold&lt;/b&gt;</a:documentation>
+````
 
 ####  Documentation hyperlinks 
 
@@ -72,22 +80,30 @@ which the value of an option is accessed by providing its name.
 For example
 the name of the current simulation can be accessed using the Fortran call:
  
+````
  call get_option("/simulation_name", name)
+````
 
 Options may be integer, real or logical or character and the get_option subroutine interface is overloaded to return any of these types. The correct option may be queried using:
 
+````
  option_type = option_type(key)
+````
 
 where key is a character variable containing the name of the option being queried. Option_type returns an integer which takes a value given by the paramenters:
 
+````
  SPUD_REAL
  SPUD_INTEGER
  SPUD_LOGICAL
  SPUD_CHARACTER
+````
 
 Due to the strong typing employed in Fortran, querying option type is mostly of use for debugging. Routines also exist to query the shape and rank of options. In addition, the presence of an option can be queried with the logical function:
- 
+
+```` 
  has_option(key)
+````
 
 ## The options tree
 
@@ -106,7 +122,9 @@ together by the phase to which they apply.
 
 The grammar of the options XML file is specified in the Relax NG schema fluidity_options.rnc in the tools directory. This schema is in Relax NG compact notation which is most suitable for editing by hand. Diamond, the new options gui, needs the schema in Relax NG XML notation so it is always necessary to generate the new XML form every time the compact form is edited. spud-preprocess uses [http://www.thaiopensource.com/relaxng/trang.html Trang] to convert from Relax NG compact notation to Relax NG XML notation:
 
+````
  spud-preprocess fluidity_options.rnc
+`````
 
 There is a useful [http://books.xmlschemata.org/relaxng/page2.html book on Relax NG] and a [http://relaxng.org/compact-tutorial-20030326.html tutorial on the compact syntax].
 
@@ -114,19 +132,25 @@ There is a useful [http://books.xmlschemata.org/relaxng/page2.html book on Relax
 
 (X)Emacs has a mode for editing rnc schemas. On Debian/Ubuntu simply type:
 
+````
  wajig install rnc-mode
+````
 
 then in the tools directory:
 
+````
  xemacs fluidity_options.rnc
+````
 
 ## Writing options files by hand
 
 The preferred way of writing options files is using the gui. However for debugging it can be useful to edit options files by hand in a text editor. There is an xml mode for Emacs (but not XEmacs) which supports Relax NG schemas. To install it on Debian/Ubuntu type:
 
+````
  wajig install nxml-mode
+````
 
-For documentation on how to use nxml-mode see [http://www.thaiopensource.com/nxml-mode/]
+For documentation on how to use nxml-mode see http://www.thaiopensource.com/nxml-mode/
 
 ## Options policy
 
@@ -136,12 +160,14 @@ It is important for both usability and maintainability that the options system i
 
 The following excerpt from the schema describes the option for the current simulation time:
 
+````
  ## Current simulation time. At the start of the simulation this 
  ## is the start time.
  element current_time {
     attribute replaces {"ACCTIM"},
     real
  }
+````
 
 The following sections describe the conventions for various parts of element definitions.
 
@@ -156,12 +182,13 @@ Every option must have a user annotation which contains documentation for users 
 In the case of named patterns, the annotation must go immediately above
 where the pattern is defined, not where it is referred to.
 
-See [[Local:Diamond#Documentation | here]] for annotation features that are supported by Diamond.
-
 ### Replaces attribute
 
 Where an option is a drop in replacement for a Gem option, a "replaces" attribute should be supplied whose value is the Gem option which is replaced. Where an option replaces multiple Gem options, the value should be a space separated list of gem option names:
+
+````
  "HMAXXX HMAXXY HMAXXZ HMAXYY HMAXYZ HMAXZZ"
+````
 
 ### Data types
 
