@@ -6,7 +6,7 @@ Function and subroutine calls with many arguments are difficult to understand an
 Every single dummy argument of every single procedure must have declared intent. Declared argument intent is a form of documentation of arguments, improves compiler optimisation and enables automatic error checking of argument use. The sole exception to this are arguments with the pointer attribute as these are not permitted to have declared intent in Fortran 95 (this is fixed in Fortran 2003).
 
 ### Explicit interfaces
-Explicit interfaces facilitate compiler error checking and enable the use of Fortran features such as assumed shape arrays. The simplest and most reliable way of ensuring that a procedure always has an explicit interface where it is called is to place it in a [[module|Fortran Modules]].
+Explicit interfaces facilitate compiler error checking and enable the use of Fortran features such as assumed shape arrays. The simplest and most reliable way of ensuring that procedures always have an explicit interface where they are called is to place them in [[Fortran Modules]].
 
 ### (Optional) arguments
 If an argument is declared with the keyword optional, its function can be called with or without that argument. There are several coding rules for subroutine arguments:
