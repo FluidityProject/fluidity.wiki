@@ -8,3 +8,4 @@ This section contains information on how to set the Fluidity options and run the
 * [[Initialise from File]]
 * [[Signal handling]]
 * [[Fluidity options and diamond]]
+* [[Matrix solvers: PETSc]]
