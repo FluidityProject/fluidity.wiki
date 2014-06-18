@@ -1,7 +1,12 @@
-Introduction
+# Introduction
 
-Mesh generation is not part of Fluidity, and should not be confused with [[Mesh adaptivity. 
+Fluidity has very limited mesh generation capabilities, and in this context mesh-generation should not be confused with [[Mesh adaptivity|Using-adaptivity]]. However, mesh generation is an integral part of fluid-flow simulations. The AMCG packages (if you installed with a package manager) include Gmsh, a free mesh generator. Here we go through mesh conventions, formats and list software you can use to generate unstructured meshes
 
-Mesh File Formats
+# Mesh File Formats
 
-Mesh Generation Software
+# Meshes for geophysical simulations
+
+* Only surface mesh is required
+* Describe how vertical extrusion is done
+
+# Mesh Generation Software
