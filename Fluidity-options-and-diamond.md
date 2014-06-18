@@ -202,20 +202,12 @@ The "anystring" named pattern encodes general string data. The "filename" and "p
 
 The simplest real data pattern is "real". This is the pattern for options which take a single real number. The next most common option is for a vector of real numbers with length equal to the dimension of the problem (usually 3). The pattern for this is "real_dim_vector". It is also possible to specify that a vector may be of arbitrary length by providing "real_vector". The full list of real patterns is:
 
-{| class="gallery"
-|-
-| real || A single real value 
-|-
-| real_vector || An arbitrary length real vector
-|-
-| real_dim_vector || A vector with length equal to the problem dimension
-|-
-| real_tensor || An arbitrary shape rank 2 tensor
-|-
-| real_dim_tensor || An n x n tensor where n is the problem dimension
-|-
-| real_dim_symmetric_tensor || As above but constrained to be symmetric
-|}
+| real | A single real value |
+| real_vector | An arbitrary length real vector |
+| real_dim_vector | A vector with length equal to the problem dimension |
+| real_tensor | An arbitrary shape rank 2 tensor |
+| real_dim_tensor | An n x n tensor where n is the problem dimension |
+| real_dim_symmetric_tensor | As above but constrained to be symmetric |
 
 #### Integer and logical data
 
@@ -235,16 +227,20 @@ Consistent indentation makes a massive difference to the readability of the file
 
 The comment preceding an element is indented to the same degree as the element definition. The first line of the element definition has the form:
 
+````
  element element_name {
+````
 
 The contents of the element are indented by 3 spaces and the closing } is on a new line at the same indentation as the element definition. If the closing } is followed by any of |,+?* then these symbols are on the same line as the }. Nothing else appears on the same line as the }.
 
 ##### Example
 
+````
  ## The name of the simulation
  element simulation_name {
     anystring
  },
+````
 
 #### Attribute definitions
 
@@ -252,10 +248,12 @@ Attribute definitions are indented 3 spaces from their surrounding element defin
 
 ##### Example
 
+````
  element mesh {
     attribute name { "CoordinateMesh" },
     mesh_info
  },
+````
 
 #### Named pattern definitions
 
@@ -263,6 +261,7 @@ The first line of the named pattern definition contains only the pattern name an
 
 ##### Example
 
+````
  real 
     (
        element real_value{
@@ -271,6 +270,7 @@ The first line of the named pattern definition contains only the pattern name an
        },
        comment
     )
+````
 
 ### GUI restrictions
 
@@ -284,7 +284,9 @@ When the Fluidity options schema is changed, existing FLML files may no longer b
 ### Allowed Characters
 Only certain characters are recognised by the options dictionary, which contains the flml input once it is read into fluidity.  Therefore only the following letters are allowed in any input field:
 
+````
   /_:[]1234567890qwertyuioplkjhgfdsazxcvbnmMNBVCXZASDFGHJKLPOIUYTREWQ
+````
 
 Comment boxes may contain any characters.
 
