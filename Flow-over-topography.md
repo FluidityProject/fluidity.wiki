@@ -10,14 +10,14 @@ In this simulation stratified flow over idealised (Gaussian) topography is studi
 
 ![Lee waves 1](http://fluidityproject.github.io/images/Lee1.jpg)
 
-_ Density in a vertical plane_
+_Density in a vertical plane_
 
 
 ![Lee waves 2](http://fluidityproject.github.io/images/Lee1.jpg)
 
-_ Vertical velocity in a vertical plane_
+_Vertical velocity in a vertical plane_
 
 
 ![Lee waves 3](http://fluidityproject.github.io/images/Lee1.jpg)
 
-_ Vertical velocity in a horizontal plane_
+_Vertical velocity in a horizontal plane_
