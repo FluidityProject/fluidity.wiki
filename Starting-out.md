@@ -103,7 +103,8 @@ Alternatively, you can also use the options -v3, -v2 or -v for different levels 
 ````
  <<fluidity_source_path>>/bin/fluidity foo.flml  -v3 -l
 ````
-==Visualising the output==
+
+## Visualising the output
 
 Fluidity outputs vtu files at times determined by the dump period.  They contain values of all the fields at each node in the mesh.  These can be visualised in paraview.  The data can also be processed using vtktools.  
 
