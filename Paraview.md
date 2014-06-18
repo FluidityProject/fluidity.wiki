@@ -180,42 +180,24 @@ In paraview 3.10 the ability to save a state in python is nice and easy. The fil
 
 Most of these commands will already be in place when the python state file is generated and correspond to actions made when setting up the state in the paraview GUI. Others, such as saving the output to another file (e.g. a png) have to be inserted after.
 
-* To save a file you need to use <i> WriteImage</i> e.g. <i>RenderView1.WriteImage('"nameofimage.png", "vtkPNGWriter", 5)</i>
-* To change the camera position and zoom use <i>CameraPosition(x,y,zoom) </i> e.g. <i>RenderView1.CameraPosition = [0.1, 0.1, 1.5]</i>
-* <i>XMLUnstructuredGridReader()</i> is what reads in the file. Here you can change things such as the file being read in or which fields are read.
-* <i>GetLookupTableForArray()</i> is what looks up the fields in the file/ here you can change things such as the minimum and maximum or the colour bar
+* To save a file you need to use _WriteImage_ e.g. _RenderView1.WriteImage('"nameofimage.png", "vtkPNGWriter", 5)_
+* To change the camera position and zoom use _CameraPosition(x,y,zoom)_ e.g. _RenderView1.CameraPosition = [0.1, 0.1, 1.5]_
+* _XMLUnstructuredGridReader()_ is what reads in the file. Here you can change things such as the file being read in or which fields are read.
+* _GetLookupTableForArray()_ is what looks up the fields in the file/ here you can change things such as the minimum and maximum or the colour bar
 
-===Running from the command line===
+#### Running from the command line
+
 The python state file (e.g. statefile.py) can be run from the command line using
-  pvpython statefile.py
 
-===Loading in paraview===
+````
+  pvpython statefile.py
+````
+
+#### Loading in paraview
+
 To load a python state file in paraview go to Tools -> Python Shell. In the python shell that opens there is a 'Run Script' button. Click on this and select the python state file to load.
 
-==Online Documentation==
+### Online Documentation
+
 http://paraviewgeo.mirarco.org is a paraview port specifically designed for geoscientific projects. Their User Guide is very useful also for paraview users.
 
-=Troubleshooting=
-
-==Warning: Application asked to unregister timer==
-
-This is a [https://bugreports.qt-project.org/browse/QTBUG-16558 bug] in Qt 4.7, which has been fixed in Oneiric.
-
-'''Solution:''' Install the Qt4 packages from oneiric (works fine on natty):
-
-Add the oneiric package repository
- cat | sudo tee /etc/apt/sources.list.d/oneiric.list
- deb http://gb.archive.ubuntu.com/ubuntu/ oneiric main restricted universe multiverse
- deb-src http://gb.archive.ubuntu.com/ubuntu/ oneiric main restricted universe multiverse
-Configure apt not to install oneiric packages by default
- cat | sudo tee /etc/apt/preferences.d/oneiric
- Package: *
- Pin: release n=oneiric
- Pin-Priority: 50
-Update the package libraries
- wajig update
-Install Qt4 from oneiric
- wajig installs -t oneiric libqtgui4
-
-[[Category:Visualisation|Paraview]]
-[[Category:Fluidity]]
