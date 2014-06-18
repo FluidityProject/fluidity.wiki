@@ -23,7 +23,7 @@ First open diamond in the directory that you wish to run your problem from. Type
 
 This will open the file foo.flml or create a new file called foo.flml if it does not already exist.  You may wish to run a test first.  These are available in the tests directory in your fluidity folder.  When you open diamond, all the options that need to be filled in are highlighted in blue.  If you open a new flml file it will look like this:
 
-[[File:Newflml.png | 1000px]]
+![New FLML](http://fluidityproject.github.io/images/Newflml.png)
 
 If you click on the arrows at the left hand side, more options will be displayed underneath.
 The greyed out options are switched off.  To switch them on, click on the plus signs at the right hand side.  The blue options are switched on, but still need values filling in - do not run Fluidity with some options blue.  Black options are complete.  The asterisk next to the file name is an indication that the file is unsaved.  To save after adding a number or value, either click on store data and then file / save, or type control s.
@@ -43,7 +43,7 @@ This section will focus on a simple small-scale fluid dynamics problem with no r
 * The geostrophic pressure uses a mesh of order one greater than the order of the velocity mesh.  In the P1P1 case, this is 2.  Create a mesh called GeostrophicPressureMesh and select polynomial order one,
 * Set the quadrature degree to 3
 
-[[File:VelocityPressuremesh.png | 1000px]]
+![Velocity Pressure mesh](http://fluidityproject.github.io/images/VelocityPressuremesh.png)
 
 ### IO and timestepping options
 
