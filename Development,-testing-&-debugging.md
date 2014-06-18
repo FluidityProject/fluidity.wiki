@@ -5,6 +5,7 @@ This section of the wiki focuses on Fluidity development. Although the content i
 * [[Fortran Modules]]
 * [[Writing up a Fluidity example]]
 * [[Writing test cases]]
+* [[Writing unit tests]]
 * [[Procedure interfaces]]
 * [[Source Form]]
 * [[Adding new diagnostic fields]]
