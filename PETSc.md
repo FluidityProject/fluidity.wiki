@@ -78,6 +78,8 @@ Further OPTIONS that may be provided:
 
 Additionally all options that are available from the PETSc library may be added to the command line. Options specified in the .flml always take precedence however. Some PETSc options that may be useful:
 
+| Option | Description |
+| ------ | ----------- | 
 | -ksp_view | Information on all the solver settings. |
 | -mat_view_info | Information on matrix size |
 | -mat_view_draw | Draw the matrix nonzero structure |
