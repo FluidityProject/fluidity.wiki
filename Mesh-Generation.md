@@ -23,9 +23,9 @@ Meshes can be generated using any program that outputs triangle meshes, or outpu
 # Mesh Generation Software
 
 * [[Gmsh|http://geuz.org/gmsh/]] : A versatile 1-, 2- and 3- dimensional mesh generator which may be used to generate meshes for use with fluidity. Gmsh is particularly suitable for setting up idealised test cases and industrial type problems in which the domain is composed of flat surfaces and simple curves. Gmsh is open source. It is included in the AMCG packages, otherwise it is easy to install via:
-  '''
+  ```
   wajig install gmsh
-  '''
+  ```
 * Cubit : Brief description
 * Qgis meshing plugins : brief description
 
