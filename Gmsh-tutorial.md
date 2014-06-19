@@ -24,7 +24,7 @@ Run gmsh on the command line:
 
 The following windows appear:
 
-[[Image:gmsh_start.png|800px|center]]
+[[images/gmsh_tutorial/Gmsh_start.png]]
 
 ###Setting up the geometry
 
@@ -32,11 +32,11 @@ Choose "Elementary entities" then "Add", "New", "Point"
 
 It is now possible to set points either by clicking the main window or by typing coordinates in the pop-up box. It is generally easier and more accurate to use the latter approach. After adding the points (0,0), (1,0), (0,1) and (1,1) we have:
 
-[[Image:gmsh_points.png|800px|center]]
+[[images/gmsh_tutorial/Gmsh_points.png]]
 
 Now choose "Straight line" and select each pair of points in turn until the outside lines of the square are complete. This figure illustrates the during the adding of the third side:
 
-[[Image:gmsh_lines.png|800px|center]]
+[[images/gmsh_tutorial/Gmsh_lines.png]]
 
 Finally, we need to specify the plane surface which we will mesh. Click "Plane surface" and then select any line. The whole edge of the square will be highlighted and you press "e" to complete the selection.
 
@@ -48,7 +48,7 @@ Click on "Geometry" to return to the first menu and then select "Physical group"
 
 Click on the top line and then press "e" to end the selection and form the first physical group. Next do this for the sides. The following figure shows the selected sides immediately before pressing "e":
 
-[[Image:gmsh_physical.png|800px|center]]
+[[images/gmsh_tutorial/Gmsh_physical.png]]
 
 Finally select the bottom of the box as a physical group. Next select "Surface" and select the dashed cross in the centre of the figure to identify the interior of the domain as a physical group.
 
@@ -107,7 +107,7 @@ Now save the file and quit the editor. Now click "Reload" to load the changes yo
 
 To produce the mesh simply select "Mesh" from the dropdown menu and click "2D". The result looks something like this:
 
-[[Image:gmsh_2dmesh.png|800px|center]]
+[[images/gmsh_tutorial/Gmsh_2dmesh.png]]
 
 Now select "save mesh" from the "file" menu to save your masterpiece and you are done!
 
@@ -152,7 +152,7 @@ For a 3d mesh, including this pseudo-2D domain, the boundaries are obviously fac
 
 Obviously this time you use the "3D" button on the meshing menu which results in the following mesh:
 
-[[Image:Gmsh-pseudo2d.png|800px|center]]
+[[images/gmsh_tutorial/Gmsh-pseudo2d.png]]
 
 A structured mesh
 -----------------
@@ -184,7 +184,7 @@ This approach results in the following .geo file:
 
 and the following structured mesh:
 
-[[Image:Gmsh-3d.png|800px|center]]
+[[images/gmsh_tutorial/Gmsh-3d.png]]
 
 ###Hexahedral mesh
 
@@ -227,12 +227,12 @@ x = 8.0, y = 0.0, z = 0.0, Characteristic length = 0.1
 The snapping grid spacing can be left at 0.1 in all directions.
 
 
-[[Image:Annulus1.png|800px|center]]
+[[images/gmsh_tutorial/Annulus1.png]]
 
 
 Select "Geometry", "Elementary entities", "Add", "New", "Straight line", and join the three points with two lines to form an annulus radial.
 
-[[Image:Annulus2.png|800px|center]]
+[[images/gmsh_tutorial/Annulus2.png]]
 
 ### Setting up the geometry: Forming an annulus with extrusions
 
@@ -242,9 +242,7 @@ Select "Geometry", "Elementary entities", "Extrude", "Translate", "Line". Select
 
 x = 0.0, y = 0.0, z = 14.0
 
-
-[[Image:Annulus3.png|800px|center]]
-
+[[images/gmsh_tutorial/Annulus3.png]]
 
 Select "Geometry", "Elementary entities", "Extrude", "Rotate", "Surface". Select the two surfaces in the annulus slice, and enter the following values for the extrusion:
 
@@ -254,15 +252,14 @@ Angle = Pi/2
 
 Repeat this four times to form an annulus. Note that on the final extrusion a true annulus geometry is created (rather than an annulus with two nearby radial walls).
 
-
-[[Image:Annulus4.png|800px|center]]
+[[images/gmsh_tutorial/Annulus4.png]]
 
 ### Physical groups
 
 As in earlier examples physical surfaces and volumes must be specified. Select "Geometry", "Physical groups", "Add", "Surface". Select the 8 surfaces comprising the top of the annulus and press "e". Repeat for the bottom of the annulus, the inner wall, and the outer wall (in order).
 
 
-[[Image:Annulus5.png|800px|center]]
+[[images/gmsh_tutorial/Annulus5.png]]
 
 
 Select "Geometry", "Physical groups", "Add", "Volume", select all volumes comprising the annulus and press "e".
@@ -312,7 +309,7 @@ Select "Geometry", "Reload" to apply your changes. If gmsh displays an error the
 From the gmsh control window select "Mesh" and click "3D" to generate the mesh.
 
 
-[[Image:Annulus6.png|800px|center]]
+[[images/gmsh_tutorial/Annulus6.png]]
 
 
 This mesh can now be exported by selecting "Save Mesh" from the "File" menu, and can then be converted to triangle format for use with Fluidity.
