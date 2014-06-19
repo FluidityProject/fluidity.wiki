@@ -11,7 +11,7 @@ All surfaces on which boundary conditions are applied should have appropriate bo
 
 Meshes can be generated using any program that outputs triangle meshes, or outputs mesh formats that can be converted to triangle. In particular, there are conversion programs for:
 
-* Gmsh to triangle : Use `gmsh2triangle` in tools
+* Gmsh to triangle : Use `gmsh2triangle` in tools. If you are generating a 2 dimensional mesh, the default behaviour is to still output 3 dimensional positions. If you require 2d positions in this case (most people will) then you need to supply the --2d option to gmsh2triangle.
 * GiD - gid2triangle, part of fltools
 * [[GEM | Gem2triangle ]] - gem2triangle, part of fltools in the legacy branch
 
