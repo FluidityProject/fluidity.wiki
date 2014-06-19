@@ -1,6 +1,3 @@
-PAGE UNDER CONSTRUCTION
-=======================
-
 AMCG Gmsh tutorial
 ==================
 
