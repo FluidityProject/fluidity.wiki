@@ -28,7 +28,7 @@ Meshes can be generated using any program that outputs triangle meshes, or outpu
   ```
   wajig install gmsh
   ```
-For further information, including documentation and tutorials, visit the [[Gmsh homepage|http://geuz.org/gmsh/]]. A Gmsh tutorial is included in the [[fluidity training course|Training]]. The presentation and notes of that tutorial can be found [[here|https://github.com/FluidityProject/training]]
+For further information, including documentation and tutorials, visit the [[Gmsh homepage|http://geuz.org/gmsh/]]. A Gmsh tutorial is included in the [[fluidity training course|Training]]. The presentation and [[notes|https://github.com/FluidityProject/training/raw/master/gmsh_tutorial.pdf]] of that tutorial can be found [[here|https://github.com/FluidityProject/training]]
 ## Cubit
 
 Brief description
