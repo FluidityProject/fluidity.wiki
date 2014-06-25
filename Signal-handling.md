@@ -34,7 +34,7 @@ To signal a single processor fluidity job to checkpoint and quit use:
  kill -INT <pid>
 ````
 
-where <pid> is the process number of the fluidity job.
+where pid is the process number of the fluidity job.
 
 For a parallel job under PBS use:
 
