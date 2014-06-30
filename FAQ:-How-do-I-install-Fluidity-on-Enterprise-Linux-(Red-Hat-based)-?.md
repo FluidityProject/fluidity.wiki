@@ -24,7 +24,7 @@ This assumes your local user account has sudo privileges.
 Once you have enabled EPEL, the Fluidity repository is enabled with the following commands:
 
  cd /tmp
- wget http://amcg.ese.ic.ac.uk/yum/rhel/6/fluidity.repo
+ wget http://fluidityproject.github.com/yum/fluidity.repo
  sudo mv /tmp/fluidity.repo /etc/yum.repos.d/
 
 This again assumes your local user account has sudo privileges.
