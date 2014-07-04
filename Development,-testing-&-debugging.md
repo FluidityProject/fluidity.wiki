@@ -1,5 +1,6 @@
 This section of the wiki focuses on Fluidity development. Although the content is of great interest to developers, all Fluidity users are encouraged to look into this material, as it will help with resolving problems and develop their skills.
 
+* [[Code version control: git]]
 * [[Memory Management]]
 * [[Exiting due to error: FLAbort vs FLExit]]
 * [[Fortran Modules]]
