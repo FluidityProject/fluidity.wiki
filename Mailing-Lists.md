@@ -11,3 +11,4 @@ Fluidity makes use of a number of external libraries, and users are encouraged t
 * GMSH : [http://geuz.org/mailman/listinfo/gmsh/](http://geuz.org/mailman/listinfo/gmsh/)
 * Zoltan: [http://trilinos.sandia.gov/packages/zoltan/mail_lists.html](http://trilinos.sandia.gov/packages/zoltan/mail_lists.html)
 * PETSc: [http://www.mcs.anl.gov/petsc/miscellaneous/mailing-lists.html](http://www.mcs.anl.gov/petsc/miscellaneous/mailing-lists.html)
+* VTK: [http://www.vtk.org/VTK/help/mailing.html](http://www.vtk.org/VTK/help/mailing.html)
