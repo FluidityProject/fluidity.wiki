@@ -7,7 +7,7 @@ The steps necessary to run Fluidity in parallel are as follows:
 
 1. Decompose the mesh. As mentioned above the mesh must be partitioned. This is done via the scripts `fldecomp` or `flredecomp`, which take the mesh file and the number of partitions as input and return the decomposed mesh. See section [[Decomposing the Mesh|Running-Fluidity-in-parallel#decomposing-the-mesh]] below
 2. Choose appropriate matrix solvers, section [[Parallel Specific Options|Running-Fluidity-in-parallel#parallel-specific-options]] below gives some advice
-3. Run your simulation. Running in parallel is straight forward on a desktop or laptop but additional scripts may be necessary when using specialised supercomputers. See section [[Launching Fluidity|Running-Fluidity-in-parallel#Launching-Fluidity]] below
+3. Run your simulation. Running in parallel is straight forward on a desktop or laptop but additional scripts may be necessary when using specialised supercomputers. See section [[Launching Fluidity|Running-Fluidity-in-parallel#launching-fluidity]] below
 * Visualisation is also straight forward, section [[Visualising Data|Running-Fluidity-in-parallel#visualising-data]] below outlines the output, but more information can be found in [[Post processing]]
 
 *Reviewer's notes:*
