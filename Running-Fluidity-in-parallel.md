@@ -1,6 +1,11 @@
-Fluidity is parallelized using MPI and standard domain decomposition techniques.
+Introduction
+==========
 
-Here we outline the steps necessary to run fluidity in parallel on your work-station.
+Fluidity is parallelised using MPI and standard domain decomposition techniques: The domain (mesh) is split into a number of partitions and each processor (core) is assigned one partition. The core will solve the problem on its partition. Clearly, during the simulation processors need to exchange information, that is handled by Fluidity in a manner transparent to the user.
+
+The steps necessary to run fluidity in parallel are as follows:
+
+* Decompose the mesh. As mentioned above the mesh must be split into a number of partitions. This is done via the scripts `fldecomp` or `flredecomp`, which take the mesh file and the number of partitions as input and return the decomposed mesh. You will find details below.
 
 You have to use fltools, please look at [[fluidity tools]] if you have not already built and/or installed them.
 
@@ -8,13 +13,12 @@ You have to use fltools, please look at [[fluidity tools]] if you have not alrea
 * Expand, also have the first timer in mind
 * Update the whole page, some material appears to be obsolete.
 
-New Options Parallel
-====================
-
 Decomposing the Mesh
---------------------
+===================
 
-To decompose the triangle mesh you must use `fldecomp` or `flredecomp`:
+To decompose the triangle mesh you must use `fldecomp` or `flredecomp`. Both tools are part of `fltools`, please look at [[fluidity tools]] if you have not already built and/or installed them.
+
+The tools are used as follows:
 
 ```
 fldecomp -m triangle -n [PARTS] [BASENAME]
@@ -83,34 +87,11 @@ Limitations / Known Issues
 
 * Only one from_file mesh may be specified.
 
-GEM Options Parallel
-====================
-
-The first thing to do run flgem/gem as usual. Second, you need to partition the output into subdomains which will be the input files for parallel Fluidity. You should usually do this interactively as its serial and you generally only have to do it once while you may want to rerun the parallel problem multiple times. It's usually not too expensive anyhow. If you have a really large input you can always do this elsewhere on a machine which has sufficient memory and scp the result back to the cluster you want to run on. So, for example:
-    flgem annulus.gem
-    fldecomp -n 16 annulus
-This gem's and partitions the project annulus into 16 subdomains. To run this in parallel you must first modify your batch queue script to request 16 cores. If you are using PBS on the Imperial College Cluster you could do this using:
+To run this in parallel you must first modify your batch queue script to request 16 cores. If you are using PBS on the Imperial College Cluster you could do this using:
 
 `#PBS -l select=4:ncpus=4:mem=4950mb:icib=true`
 
 This also selects Infiniband on the IC cluster. If you're at IC you better be using this option when you're running in parallel or else you might get compute-nodes which only have an ethernet interconnect (i.e. it's going to be slow). It doesn't matter of course if your parallel problem is small enough to sit inside a single SMP node. Finally, add a line to actually run fluidity in parallel:
-
-`mpiexec ./dfluidity annulus`
-
-When you want to visualize dump files you have two options. Either use:
-
-`fl2vtu annulus 1`
-
-which will create a parallel VTK file which you can visualize using something like:
-
-`mayavi -d annulus_1.pvtu -m SurfaceMap`
-
-(note the .pvtu). Alternatively, you can merge the partitions to form a single file 
-
-    fl2vtu -m annulus 1
-    mayavi -d annulus_1.vtu -m SurfaceMap
-
-Although be warned - this is not a good idea if your dump files start getting very big in which case you have to think about using Paraview for parallel visualization.
 
 Running in parallel on Ubuntu - OpenMPI
 =======================================
