@@ -17,7 +17,9 @@ The steps necessary to run Fluidity in parallel are as follows:
 Decomposing the Mesh
 ===================
 
-To decompose the triangle mesh you must use `fldecomp` or `flredecomp`. Both tools are part of `fltools`, please look at [[fluidity tools]] if you have not already built and/or installed them.
+To decompose the triangle mesh you must use `fldecomp` or `flredecomp`. Both tools are part of `fltools`, please look at [[fluidity tools]] if you have not already built and/or installed them. Below we show the basics of `fldecomp` or `flredecomp`, please look at [[fluidity tools]] for more information.
+
+## Decomposing with `fldecomp`
 
 The 'fldecomp' tool can used as follows:
 ```shell
@@ -25,7 +27,9 @@ fldecomp -n [PARTS] [BASENAME]
 ```
 where BASENAME is the triangle mesh base name (excluding extensions). "-m triangle" instruct fldecomp to perform a triangle-to-triangle decomposition. This will create PARTS partition triangle meshes together with PARTS .halo files. Meshes stored in Binary Gmsh mesh files can also be partitioned using 'fldecomp', see [[fluidity tools]] for more information, including more options of the 'fldecomp' tool. Once a partitioned mesh is available, Fluidity can be launched as described in section [[Launching Fluidity|Running-Fluidity-in-parallel#launching-fluidity]] below.
 
-The 'flredecomp' tool differs from the 'fldecomp' tool in a number of ways. 'flredecomp' was developed to facilitate more operations than 'fldecomp' does. The most important function of 'flredecomp' is to re-decompose already partitioned meshes. Thus, having 'flredecomp' operate on flml files (not only mesh files) was practically and conceptually better.
+## Decomposing with `flredecomp`
+
+The 'flredecomp' tool differs from the `fldecomp` tool in a number of ways. `flredecomp` was developed to facilitate more operations than `fldecomp` does. The most important function of `flredecomp` is to re-decompose already partitioned meshes. Thus, having 'flredecomp' operate on flml files (not only mesh files) was practically and conceptually better.
 
 In terms of basic usage, if file 'options.flml' contains the options tree for a simulation, the following command will decompose the set-up into 3 partitions:
 ```shell
