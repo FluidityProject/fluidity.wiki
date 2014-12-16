@@ -26,6 +26,7 @@ A list of those at Imperial who have signed individual consent letters follows.
 * Dr Gareth Collins (2006-05-31)
 * Dr Colin Cotter (2006-05-17)
 * Dr Angus Creech (2010-05-19)
+* Dr Steven Dargaville (2014-12-16)
 * Dr Rhodri Davies (2009-05-12)
 * Dr Matthew Eaton (2006-05-30)
 * Dr Ahmed El-Sheikh (2010-11-01)
