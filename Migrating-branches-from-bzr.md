@@ -6,7 +6,8 @@ The following set of commands will clone the purged `master` branch from github 
 
 * `git clone https://github.com/FluidityProject/fluidity.git`
 * `bzr branch lp:~myuserid/fluidity/mybranch`
-* `cd fluidity && touch marks.git`
+* `touch marks.git`
+* `cd fluidity`
 * `bzr fast-export --marks=../marks.bzr --git-branch=mybranch ../mybranch | git fast-import --import-marks=../marks.git --export-marks=../marks.git`
 
 The converted branch will have diverged from `master` due to the file purges. There are two ways to fix this:
