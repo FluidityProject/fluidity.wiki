@@ -1,7 +1,7 @@
-### Why we need to rebase branches
+# Why we need to rebase branches
 The Fluidity migration to Github required a set of history re-writes that purged very large files, which had been committed accidentally, from the history. For this reason all branches need to be rebased on the `master` branch before being uploaded to Github. The following explains how to convert your bzr branch to git locally and then offers two methods to sync your branch with `master`.
 
-### Convert bzr to git locally
+# Convert bzr to git locally
 The following set of commands will clone the purged `master` branch from github and convert the branch `mybranch` into the same local git repository. The original method is described [here](http://blog.timmattison.com/archives/2011/06/13/how-to-convert-from-bzr-to-git-on-debianubuntu/).
 
 * `git clone https://github.com/FluidityProject/fluidity.git`
@@ -12,7 +12,7 @@ The following set of commands will clone the purged `master` branch from github 
 
 The converted branch will have diverged from `master` due to the file purges. There are two ways to fix this:
 
-### Cherry-pick relevant commits
+## Cherry-pick relevant commits
 Create a new branch and `git cherry-pick` all relevant commits across. This method should be preferred for small sets of commit, since it is much cleaner and avoids complex rebasing. For this you should do:
 
 * `git checkout master`
@@ -22,7 +22,7 @@ Create a new branch and `git cherry-pick` all relevant commits across. This meth
 Once you have migrated all relevant changes you can push you branch up to Github with:
 * `git push origin mynewbranch`
 
-### Rebase on master
+## Rebase on master
 If you want to migrate a long-standing development branch, cherry-picking might be a bit impractical. In this case you can perform a `git rebase master` with automatic conflict resolution to bring your branch in line with `master`:
 
 * `git checkout mybranch`
@@ -44,7 +44,7 @@ Resolve by accepting remote changes and re-apply.
 
 Following this rebase you will find two alien commits in your branch (concerned with documentation for a `legacy_reservoir` test case). These need to be removed with `git rebase --interactive` before pushing your branch to Github.
 
-### Copy over the changes (but not the revision history) from bzr
+# Copy over the changes (but not the revision history) from bzr
 
 If all else fails, use diff to copy over the changes (but not the revision history) from bzr to a new git branch:
 
