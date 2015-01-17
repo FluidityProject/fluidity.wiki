@@ -4,7 +4,7 @@ The Fluidity migration to Github required a set of history re-writes that purged
 ### Convert bzr to git locally
 The following set of commands will clone the purged `master` branch from github and convert the branch `mybranch` into the same local git repository. The original method is described [here](http://blog.timmattison.com/archives/2011/06/13/how-to-convert-from-bzr-to-git-on-debianubuntu/).
 
-* `clone https://github.com/FluidityProject/fluidity.git`
+* `git clone https://github.com/FluidityProject/fluidity.git`
 * `bzr branch lp:~myuserid/fluidity/mybranch`
 * `cd fluidity && touch marks.git`
 * `bzr fast-export --marks=../marks.bzr --git-branch=mybranch ../mybranch | git fast-import --import-marks=../marks.git --export-marks=../marks.git`
