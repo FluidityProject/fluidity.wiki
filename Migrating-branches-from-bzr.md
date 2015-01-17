@@ -44,3 +44,20 @@ Resolve by accepting remote changes and re-apply.
 
 Following this rebase you will find two alien commits in your branch (concerned with documentation for a `legacy_reservoir` test case). These need to be removed with `git rebase --interactive` before pushing your branch to Github.
 
+### Copy over the changes (but not the revision history) from bzr
+
+If all else fails, use diff to copy over the changes (but not the revision history) from bzr to a new git branch:
+
+```
+git checkout https://github.com/FluidityProject/fluidity.git git_repo
+bzr checkout lp:~fluidity-core/fluidity/my_branch bzr_repo
+cd git_repo
+git checkout <the corresponding SHA-1 hash of the HEAD revision in the bzr repository>
+cd ..
+diff -rupN --exclude '.*' git_repo bzr_repo > changes.diff
+cd git_repo
+git checkout -b my_new_git_branch_name
+git apply changes.diff
+# Use 'git add' to add any untracked files
+# And then use 'git commit -a' to commit the changes
+```
