@@ -2,26 +2,30 @@
 
 See the comprehensive instructions provided by Docker at http://docs.docker.com/engine/installation/
 
-# Starting a Fluidity image
+# Running a Fluidity example
 
-Once your docker install is working, run:
+To test your Fluidity container, you might want to check out Fluidity on your host system, then run the 'top hat' example using the container:
 
-    docker pull fluidity/release
-    docker run -it fluidity/release bash -il
+    git clone https://github.com/fluidityproject/fluidity.git
+    cd fluidity/examples/top_hat/
+    docker run -v $PWD:/rundir -w="/rundir" -a stdout -t fluidity/release make preprocess run
 
-You will now be at a command prompt where you can run 'fluidity' in the standard Ubuntu LTS environment. For more details on run options such as how to export files into and out of the Docker container, see the Docker manual at [https://docs.docker.com/engine/reference/run/](https://docs.docker.com/engine/reference/run/)
+In the above case:
 
-For example, you might want to export a working directory to the container, and run a job in it:
-
-    docker run -v /data/fluidity-input:/rundir -a stdout -t fluidity/release fluidity -V myjob.flml
+    docker run                      starts a container and prepares to run a command in it
+   -v <hostdir>:<containerdir>      exposes <hostdir> to the container as <containerdir>
+   -w="<containerdir>"              makes <containerdir> the working directory
+   -a stdout                        sends stdout from the container to your terminal
+   -t fluidity/release              uses the fluidity/release container from dockerhub
+   make preprocess run              is the command executed in the container
 
 # Matching your username/ID inside the container
 
-Note that by default the container runs with the user 'fluidity', user ID 1000, group ID 1000, and any files written by processes in the container will have that ID. You may well want to modify your container to run with your username and user ID, with the use of a simple Dockerfile such as:
+Note that by default the container runs as the user 'fluidity' with ID 1000, and any files written by processes in the container will have that ID. You may well want to modify your container to run with your username and user ID, with the use of a simple Dockerfile such as:
 
     FROM fluidity/release
     USER root
-    RUN adduser --disabled-password --gecos "" -u 61745 -U 6558 annesmith
+    RUN adduser --disabled-password --gecos "" -u 61745 annesmith
     USER annesmith
 
 Then build the updated container in the directory containing the Dockerfile with:
@@ -32,7 +36,7 @@ And run in your container with:
 
     docker run -v /data/fluidity-input:/rundir -a stdout -t my-fluidity-container fluidity -V myjob.flml
 
-Files will now be written with user ID 61745 and group ID 6558.
+Files will now be written with user ID 61745.
 
 # Other release flavours
 
