@@ -12,17 +12,12 @@ To test your Fluidity container, you might want to check out Fluidity on your ho
 
 In the above case:
 
-    docker run                      starts a container and prepares to run a command in it
-
-   -v <hostdir>:<containerdir>      exposes <hostdir> to the container as <containerdir>
-
-   -w="<containerdir>"              makes <containerdir> the working directory
-
-   -a stdout                        sends stdout from the container to your terminal
-
-   -t fluidity/release              uses the fluidity/release container from dockerhub
-
-   make preprocess run              is the command executed in the container
+* **docker run** starts a container and prepares to run a command in it
+* **-v <hostdir>:<containerdir>** exposes <hostdir> to the container as <containerdir>
+* **-w="<containerdir>"** makes <containerdir> the working directory
+* **-a stdout** sends stdout from the container to your terminal
+* **-t fluidity/release** uses the fluidity/release container from dockerhub
+* **make preprocess run** is the command executed in the container
 
 # Matching your username/ID inside the container
 
