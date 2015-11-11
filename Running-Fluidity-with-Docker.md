@@ -19,7 +19,7 @@ Note that by default the container runs with the user 'fluidity', user ID 1000. 
 
     FROM fluidity/release
     USER root
-    RUN adduser -u 61745 -U 6558 annesmith
+    RUN adduser --disabled-password --gecos "" -u 61745 -U 6558 annesmith
     USER annesmith
 
 Then build the updated container in the directory containing the Dockerfile with:
