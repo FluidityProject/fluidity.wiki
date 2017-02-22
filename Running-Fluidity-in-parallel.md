@@ -94,12 +94,7 @@ To run in a batch job on cx1, using something like the following PBS script:
     echo Working directory is $PBS_O_WORKDIR 
     cd $PBS_O_WORKDIR
      rm -f stdout* stderr* core*
-    module load intel-suite
-    module load mpi
-    module load vtk
-    module load cgns
-    module load petsc/2.3.3-p1-amcg
-    module load python/2.4-fake
+    module load fluidity
     # This will put the location of the temporary directory into a temporary file
     # in case you need to check it's progress 
     mpiexec $PWD/fluidity -v2 -l $PWD/$PROJECT 
