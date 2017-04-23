@@ -4,7 +4,6 @@ Fluidity supports Fedora, Red Hat Enterprise Linux, Ubuntu LTS, and OpenSuSE for
 
 * [[ How do I install Fluidity on Enterprise Linux (Red Hat based) ? | FAQ:-How-do-I-install-Fluidity-on-Enterprise-Linux-(Red-Hat-based)-? ]]
 * [[ How do I install Fluidity on OpenSuSE? | FAQ:-How-do-I-install-Fluidity-on-OpenSuSE? ]]
-* [[ How do I install Fluidity on Fedora? | FAQ:-How-do-I-install-Fluidity-on-Fedora? ]]
 * [[ How do I install Fluidity on Ubuntu LTS? | FAQ:-How-do-I-install-Fluidity-on-Ubuntu-LTS? ]]
 
 This will install Fluidity as well as the key additional software (such as diamond and gmsh) needed to set up and run Fluidity. Your computer should now be set up to run Fluidity!
