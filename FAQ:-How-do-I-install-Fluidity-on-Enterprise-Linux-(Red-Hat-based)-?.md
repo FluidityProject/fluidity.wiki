@@ -2,7 +2,7 @@ The Fluidity project formally supports users of Red Hat based Enterprise Linux d
 
 Testing is carried out using clean installs of the latest CentOS 6 and 7 with current master branch, and results are available at http://buildbot.ese.ic.ac.uk:8080/waterfall?category=fluidity-master
 
-NOTE: Parsing of EnSight files is not currently supported on EL due to restrictions in the VTK package.
+NOTES: Parsing of EnSight files is not currently supported on EL due to restrictions in the VTK package. In addition, users are strongly recommended to use other third-party package repositories which may contain packages which install in preference to the Fluidity packages, and are missing crucial configure option. For example, the PETSc package from EPEL is lacking Fortran support.
 
 To install Fluidity as a binary package, or set up a development environment for Fluidity, follow the methods described below.
 
