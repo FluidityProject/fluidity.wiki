@@ -25,9 +25,14 @@ To install the necessary package set for building Fluidity, run:
 
  sudo yum install fluidity-dev
 
-To enable the Fluidity build environment, you will additionally need to run:
+* Using Fluidity and the Fluidity developer environment:
+
+Prior to using Fluidity in a given shell session, set up the runtime environment with:
+
+ module load fluidity
+
+To enable the Fluidity build environment, you will need to run:
 
  module load fluidity-dev
 
 for each shell session in which you want to access the Fluidity build environment.
-
