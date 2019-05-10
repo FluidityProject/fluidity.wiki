@@ -8,7 +8,7 @@ To install Fluidity as a binary package, or set up a development environment for
 
 The Fluidity repository, containing required additional packages, is enabled with the following commands:
 
-``` shell
+``` bash
 sudo yum install yum-utils
 sudo yum-config-manager --add-repo http://fluidityproject.github.com/yum/fluidity-rhel7.repo
 ```
@@ -19,13 +19,13 @@ sudo yum-config-manager --add-repo http://fluidityproject.github.com/yum/fluidit
 
 To install a binary package of Fluidity which can be run from the command line, including the relevant supporting software, run:
 
-``` shell
+``` bash
 sudo yum install fluidity
 ```
 
 To install the necessary package set for building Fluidity, run:
 
-``` shell
+``` bash
 sudo yum install fluidity-dev
 ```
 
@@ -33,12 +33,14 @@ sudo yum install fluidity-dev
 
 Prior to using Fluidity in a given shell session, set up the runtime environment with:
 
-``` shell
+``` bash
 module load fluidity
 ```
 
 To enable the Fluidity build environment, you will need to run:
 
-```module load fluidity-dev```
+``` bash
+module load fluidity-dev
+```
 
 for each shell session in which you want to access the Fluidity build environment.
