@@ -4,7 +4,7 @@ NOTES: Parsing of EnSight files is not currently supported on EL due to restrict
 
 To install Fluidity as a binary package, or set up a development environment for Fluidity, follow the methods described below.
 
-* Fluidity repository
+## Fluidity repository
 
 The Fluidity repository, containing required additional packages, is enabled with the following commands:
 
@@ -15,7 +15,7 @@ sudo yum-config-manager --add-repo http://fluidityproject.github.com/yum/fluidit
 
 (this assumes your local user account has sudo privileges).
 
-* Installing Fluidity packages
+## Installing Fluidity packages
 
 To install a binary package of Fluidity which can be run from the command line, including the relevant supporting software, run:
 
@@ -29,7 +29,7 @@ To install the necessary package set for building Fluidity, run:
 sudo yum install fluidity-dev
 ```
 
-* Using Fluidity and the Fluidity developer environment:
+## Using Fluidity and the Fluidity developer environment:
 
 Prior to using Fluidity in a given shell session, set up the runtime environment with:
 
