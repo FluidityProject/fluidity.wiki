@@ -171,4 +171,4 @@ A list of those at Imperial who have signed individual consent letters follows.
 
 ## Australian National University
 
-* [ANU Institutional Consent for Dr Rhodri Davies](https://github.com/FluidityProject/copyright/raw/master/ANU_Davies_Consent.pdf)
+* [ANU Institutional Consent](https://github.com/FluidityProject/copyright/raw/master/ANU_General_Consent.pdf)
